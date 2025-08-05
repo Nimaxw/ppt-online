@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT在线 - 您的PPT资源中心</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="#home">
+                    <img src="images/logo.svg" alt="PPT在线" width="40" height="40">
+                    <h1>PPT<span>在线</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#templates">模板库</a></li>
+                    <li><a href="#tutorials">教程</a></li>
+                    <li><a href="#tools">工具</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>专业PPT模板与资源</h2>
+                <p>提升您的演示效果，让您的PPT脱颖而出</p>
+                <div class="hero-buttons">
+                    <a href="#templates" class="btn btn-primary">浏览模板</a>
+                    <a href="#tutorials" class="btn btn-secondary">学习教程</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="images/hero-image.svg" alt="PPT展示">
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>我们的特色</h2>
+                <p>为什么选择PPT在线？</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>精美模板</h3>
+                    <p>数千种专业设计的PPT模板，涵盖各种场景和行业需求</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>详细教程</h3>
+                    <p>从入门到精通的PPT制作教程，帮助您掌握专业技能</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>实用工具</h3>
+                    <p>提供各种PPT辅助工具，让制作过程更加高效</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>定期更新</h3>
+                    <p>持续更新最新的设计趋势和模板资源</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="templates" class="templates">
+        <div class="container">
+            <div class="section-header">
+                <h2>精选模板</h2>
+                <p>浏览我们的热门PPT模板</p>
+            </div>
+            <div class="template-filters">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="business">商务</button>
+                <button class="filter-btn" data-filter="education">教育</button>
+                <button class="filter-btn" data-filter="creative">创意</button>
+                <button class="filter-btn" data-filter="infographic">信息图表</button>
+            </div>
+            <div class="templates-grid">
+                <div class="template-card" data-category="business">
+                    <div class="template-image">
+                        <img src="images/template1.svg" alt="商务模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>现代商务报告</h3>
+                        <div class="template-meta">
+                            <span class="template-category">商务</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 1.2k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="template-card" data-category="education">
+                    <div class="template-image">
+                        <img src="images/template2.svg" alt="教育模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>教育课程演示</h3>
+                        <div class="template-meta">
+                            <span class="template-category">教育</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 980</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="template-card" data-category="creative">
+                    <div class="template-image">
+                        <img src="images/template3.svg" alt="创意模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>创意营销方案</h3>
+                        <div class="template-meta">
+                            <span class="template-category">创意</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 1.5k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="template-card" data-category="infographic">
+                    <div class="template-image">
+                        <img src="images/template4.svg" alt="信息图表模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>数据可视化</h3>
+                        <div class="template-meta">
+                            <span class="template-category">信息图表</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 2.3k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="template-card" data-category="business">
+                    <div class="template-image">
+                        <img src="images/template5.svg" alt="商务模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>年度财务报告</h3>
+                        <div class="template-meta">
+                            <span class="template-category">商务</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 1.1k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="template-card" data-category="education">
+                    <div class="template-image">
+                        <img src="images/template6.svg" alt="教育模板">
+                        <div class="template-overlay">
+                            <a href="#" class="btn btn-small">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>学术研究展示</h3>
+                        <div class="template-meta">
+                            <span class="template-category">教育</span>
+                            <span class="template-downloads"><i class="fas fa-download"></i> 870</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more">
+                <a href="#" class="btn btn-outline">查看更多模板</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tutorials" class="tutorials">
+        <div class="container">
+            <div class="section-header">
+                <h2>PPT教程</h2>
+                <p>学习制作专业级PPT的技巧</p>
+            </div>
+            <div class="tutorials-grid">
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="images/tutorial1.jpg" alt="PPT基础教程">
+                        <span class="tutorial-level beginner">入门</span>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>PPT基础入门</h3>
+                        <p>学习PPT的基本操作和界面熟悉</p>
+                        <a href="#" class="tutorial-link">开始学习 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="images/tutorial2.jpg" alt="PPT设计教程">
+                        <span class="tutorial-level intermediate">进阶</span>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>PPT设计原则</h3>
+                        <p>掌握色彩搭配、排版和视觉层次</p>
+                        <a href="#" class="tutorial-link">开始学习 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="images/tutorial3.jpg" alt="PPT动画教程">
+                        <span class="tutorial-level intermediate">进阶</span>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>PPT动画效果</h3>
+                        <p>创建专业的动画和过渡效果</p>
+                        <a href="#" class="tutorial-link">开始学习 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="images/tutorial4.jpg" alt="PPT高级教程">
+                        <span class="tutorial-level advanced">高级</span>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>高级图表制作</h3>
+                        <p>创建自定义图表和数据可视化</p>
+                        <a href="#" class="tutorial-link">开始学习 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more">
+                <a href="#" class="btn btn-outline">查看更多教程</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="tools">
+        <div class="container">
+            <div class="section-header">
+                <h2>实用工具</h2>
+                <p>提升您的PPT制作效率</p>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-crop-alt"></i>
+                    </div>
+                    <h3>图片处理</h3>
+                    <p>裁剪、调整和优化PPT中使用的图片</p>
+                    <a href="#" class="btn btn-small">使用工具</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>图表生成器</h3>
+                    <p>快速创建专业的数据图表</p>
+                    <a href="#" class="btn btn-small">使用工具</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>配色方案</h3>
+                    <p>获取专业的PPT配色建议</p>
+                    <a href="#" class="btn btn-small">使用工具</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <h3>字体搭配</h3>
+                    <p>探索专业的字体组合方案</p>
+                    <a href="#" class="btn btn-small">使用工具</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>用户评价</h2>
+                <p>听听他们怎么说</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"PPT在线的模板帮我节省了大量时间，设计质量非常高，让我的演讲更加专业。"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user1.jpg" alt="用户头像">
+                        <div class="author-info">
+                            <h4>张明</h4>
+                            <p>市场经理</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"作为一名教师，PPT在线的教育模板和教程对我的课程准备帮助很大，学生们也很喜欢。"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user2.jpg" alt="用户头像">
+                        <div class="author-info">
+                            <h4>李华</h4>
+                            <p>高中教师</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"从一个PPT小白到能够制作专业演示文稿，PPT在线的教程让我的技能得到了显著提升。"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user3.jpg" alt="用户头像">
+                        <div class="author-info">
+                            <h4>王芳</h4>
+                            <p>大学生</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="newsletter" class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>订阅我们的通讯</h2>
+                <p>获取最新的PPT模板、教程和设计灵感</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="输入您的邮箱地址" required>
+                    <button type="submit" class="btn btn-primary">订阅</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>关于我们</h2>
+                <p>PPT在线的故事</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/about-us.svg" alt="关于我们">
+                </div>
+                <div class="about-text">
+                    <h3>我们的使命</h3>
+                    <p>PPT在线致力于为用户提供高质量的PPT资源和工具，帮助每个人都能轻松制作出专业水准的演示文稿。我们相信，好的演示不仅能传递信息，还能激发灵感。</p>
+                    <h3>我们的团队</h3>
+                    <p>我们的团队由设计师、内容创作者和技术专家组成，拥有丰富的PPT设计和教学经验。我们热爱创意，并致力于将这种热情传递给每一位用户。</p>
+                    <h3>我们的价值观</h3>
+                    <p>质量、创新和用户体验是我们的核心价值观。我们不断更新和完善我们的资源库，确保为用户提供最新、最实用的PPT解决方案。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>PPT<span>在线</span></h3>
+                    <p>您的专业PPT资源中心，提供高质量模板、教程和工具。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-bilibili"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#templates">模板库</a></li>
+                        <li><a href="#tutorials">教程</a></li>
+                        <li><a href="#tools">工具</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>资源</h4>
+                    <ul>
+                        <li><a href="#">博客</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">使用条款</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-envelope"></i> 781010195@qq.com</p>
+                    <p><i class="fas fa-phone"></i> 17713028781</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 俩小沐个人制作</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PPT在线. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

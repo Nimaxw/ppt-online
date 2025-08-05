@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- 背景圆形 -->
+  <circle cx="100" cy="100" r="90" fill="#4a6cf7" opacity="0.1"/>
+  
+  <!-- PPT文字 -->
+  <text x="100" y="110" font-family="Arial, sans-serif" font-size="60" font-weight="bold" text-anchor="middle" fill="#343a40">PPT</text>
+  
+  <!-- 装饰元素 - 幻灯片图标 -->
+  <rect x="50" y="50" width="100" height="70" rx="5" ry="5" fill="none" stroke="#4a6cf7" stroke-width="4"/>
+  <rect x="60" y="60" width="80" height="50" rx="3" ry="3" fill="#4a6cf7" opacity="0.3"/>
+  
+  <!-- 装饰元素 - 小圆点 -->
+  <circle cx="70" y="140" r="5" fill="#4a6cf7"/>
+  <circle cx="90" y="140" r="5" fill="#4a6cf7"/>
+  <circle cx="110" y="140" r="5" fill="#4a6cf7"/>
+</svg>

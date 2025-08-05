@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <!-- 背景圆形 -->
+  <circle cx="25" cy="25" r="25" fill="#4a6cf7" opacity="0.1"/>
+  
+  <!-- 用户头像 -->
+  <circle cx="25" cy="20" r="10" fill="#4a6cf7" opacity="0.6"/>
+  
+  <!-- 身体部分 -->
+  <path d="M25 30 Q15 30 10 45 L40 45 Q35 30 25 30" fill="#4a6cf7" opacity="0.4"/>
+</svg>
