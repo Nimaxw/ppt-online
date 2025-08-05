@@ -1,4 +1,4 @@
-# PowerShell脚本：部署PPT在线网站到GitHub Pages
+﻿# PowerShell脚本：部署PPT在线网站到GitHub Pages
 
 # 显示欢迎信息
 Write-Host "=== PPT在线网站 GitHub Pages 部署脚本 ===" -ForegroundColor Cyan

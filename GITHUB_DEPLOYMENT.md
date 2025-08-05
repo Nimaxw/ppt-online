@@ -65,10 +65,10 @@ git push -u origin main
 部署完成后，您可以通过以下URL访问您的网站：
 
 ```
-https://YOUR_USERNAME.github.io/REPO_NAME/
+https://nimaxw.github.io/ppt-online/
 ```
 
-替换YOUR_USERNAME为您的GitHub用户名，REPO_NAME为您的仓库名称。
+> 注意：GitHub Pages的URL格式为 `https://用户名.github.io/仓库名/`，而不是仓库的Git地址。如果您使用的是不同的GitHub账户，请将上述URL中的用户名替换为您的GitHub用户名。
 
 ## 更新网站
 
@@ -96,9 +96,13 @@ git push
 
 ## 故障排除
 
+如果您在部署过程中遇到问题，请参考以下常见问题解决方案：
+
 - **页面未显示或显示404错误**：确保您的仓库名称和URL正确，并且GitHub Pages已正确配置。
 - **样式或图像未加载**：检查文件路径是否正确，确保所有资源都已推送到GitHub。
 - **部署延迟**：GitHub Pages的更改可能需要几分钟才能生效，请耐心等待。
+
+更详细的故障排查指南，请参阅[故障排查指南](TROUBLESHOOTING.md)。
 
 ## 其他资源
 
