@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 - PPT在线</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .privacy-section {
+      margin-bottom: 2.5rem;
+    }
+    .privacy-section h3 {
+      margin-bottom: 1.5rem;
+      color: var(--bs-primary);
+    }
+    .privacy-section h4 {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .privacy-section ul, .privacy-section ol {
+      margin-bottom: 1.5rem;
+    }
+    .privacy-section li {
+      margin-bottom: 0.5rem;
+    }
+    .privacy-toc {
+      position: sticky;
+      top: 100px;
+    }
+    .privacy-toc .nav-link {
+      padding: 0.5rem 1rem;
+      color: #495057;
+    }
+    .privacy-toc .nav-link.active {
+      color: var(--bs-primary);
+      font-weight: 500;
+      border-left: 2px solid var(--bs-primary);
+    }
+    .privacy-toc .nav-link:hover {
+      color: var(--bs-primary);
+    }
+    .privacy-content {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .privacy-header {
+      padding: 3rem 0;
+      background-color: #f8f9fa;
+    }
+    .last-updated {
+      font-style: italic;
+      color: #6c757d;
+      margin-top: 2rem;
+    }
+    .table-privacy {
+      margin-bottom: 2rem;
+    }
+    .table-privacy th {
+      background-color: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="images/logo.svg" alt="PPT在线" height="40">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/templates.html">模板库</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tutorials.html">教程中心</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/testimonials.html">用户评价</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about.html">关于我们</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact.html">联系我们</a>
+          </li>
+        </ul>
+        <div class="d-flex" id="nav-user-section">
+          <!-- 未登录状态 -->
+          <div id="nav-guest" class="d-flex">
+            <a href="/login.html" class="btn btn-outline-primary me-2">登录</a>
+            <a href="/register.html" class="btn btn-primary">注册</a>
+          </div>
+          <!-- 已登录状态 -->
+          <div id="nav-user" class="dropdown d-none">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="nav-username">用户名</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/profile.html">个人中心</a></li>
+              <li><a class="dropdown-item" href="/downloads.html">我的下载</a></li>
+              <li><a class="dropdown-item" href="/favorites.html">我的收藏</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item admin-link d-none" href="/admin">管理后台</a></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 页面标题 -->
+  <div class="privacy-header mt-5">
+    <div class="container">
+      <h1 class="fw-bold">隐私政策</h1>
+      <p class="lead">我们重视您的隐私。本隐私政策说明我们如何收集、使用、披露、传输和存储您的个人信息。</p>
+      <p class="text-muted">最后更新日期：2023年12月1日</p>
+    </div>
+  </div>
+
+  <!-- 主要内容 -->
+  <div class="container py-5">
+    <div class="row g-5">
+      <!-- 目录 -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="privacy-toc">
+          <nav id="privacy-nav" class="nav flex-column">
+            <a class="nav-link" href="#introduction">1. 引言</a>
+            <a class="nav-link" href="#information-collection">2. 信息收集</a>
+            <a class="nav-link" href="#information-use">3. 信息使用</a>
+            <a class="nav-link" href="#information-sharing">4. 信息共享</a>
+            <a class="nav-link" href="#information-storage">5. 信息存储与安全</a>
+            <a class="nav-link" href="#cookies">6. Cookie和类似技术</a>
+            <a class="nav-link" href="#user-rights">7. 用户权利</a>
+            <a class="nav-link" href="#children-privacy">8. 儿童隐私</a>
+            <a class="nav-link" href="#third-party">9. 第三方链接</a>
+            <a class="nav-link" href="#international-transfer">10. 国际数据传输</a>
+            <a class="nav-link" href="#changes">11. 隐私政策变更</a>
+            <a class="nav-link" href="#contact">12. 联系我们</a>
+          </nav>
+        </div>
+      </div>
+      
+      <!-- 隐私政策内容 -->
+      <div class="col-lg-9">
+        <div class="privacy-content">
+          <div id="introduction" class="privacy-section">
+            <h3>1. 引言</h3>
+            <p>PPT在线（以下简称"我们"、"本网站"或"本平台"）致力于保护您的隐私和个人信息。本隐私政策旨在帮助您了解我们收集哪些信息、为什么收集这些信息，以及您如何更新、管理和删除您的信息。</p>
+            <p>使用我们的服务即表示您同意本隐私政策中描述的数据处理方式。如果您不同意本隐私政策的任何部分，请勿使用我们的服务。</p>
+          </div>
+          
+          <div id="information-collection" class="privacy-section">
+            <h3>2. 信息收集</h3>
+            <p>我们可能会收集以下类型的信息：</p>
+            <h4>2.1 您提供的信息</h4>
+            <p>当您注册账户、使用我们的服务、联系客服或参与调查时，您可能会提供以下信息：</p>
+            <ul>
+              <li><strong>账户信息</strong>：包括您的姓名、电子邮件地址、电话号码、用户名和密码。</li>
+              <li><strong>个人资料信息</strong>：包括您的职业、公司、头像等您选择提供的信息。</li>
+              <li><strong>支付信息</strong>：当您购买我们的服务时，我们会收集必要的支付信息，如信用卡信息或其他金融账户信息。</li>
+              <li><strong>通信内容</strong>：当您与我们的客服团队沟通时，我们会收集您的通信内容和相关信息。</li>
+              <li><strong>用户反馈</strong>：包括您提交的评价、意见和建议。</li>
+            </ul>
+            
+            <h4>2.2 自动收集的信息</h4>
+            <p>当您使用我们的服务时，我们可能会自动收集以下信息：</p>
+            <ul>
+              <li><strong>设备信息</strong>：包括设备型号、操作系统版本、浏览器类型、语言设置等。</li>
+              <li><strong>日志信息</strong>：包括IP地址、访问日期和时间、浏览的页面、点击的链接等。</li>
+              <li><strong>位置信息</strong>：根据您的IP地址或设备设置，我们可能会收集您的大致位置信息。</li>
+              <li><strong>使用数据</strong>：包括您如何使用我们的服务，例如您下载的模板、查看的教程、搜索的内容等。</li>
+              <li><strong>Cookie和类似技术</strong>：我们使用Cookie和类似技术收集和存储信息，详见本政策第6节。</li>
+            </ul>
+            
+            <h4>2.3 来自第三方的信息</h4>
+            <p>我们可能会从第三方获取有关您的信息，包括：</p>
+            <ul>
+              <li><strong>社交媒体</strong>：如果您选择通过社交媒体账户登录我们的服务，我们可能会收到您的个人资料信息。</li>
+              <li><strong>服务提供商</strong>：我们可能会从提供技术、支付或交付服务的合作伙伴那里收到信息。</li>
+              <li><strong>公开来源</strong>：我们可能会从公开可用的来源收集信息，以验证或补充我们持有的信息。</li>
+            </ul>
+          </div>
+          
+          <div id="information-use" class="privacy-section">
+            <h3>3. 信息使用</h3>
+            <p>我们使用收集的信息用于以下目的：</p>
+            <table class="table table-bordered table-privacy">
+              <thead>
+                <tr>
+                  <th>使用目的</th>
+                  <th>具体说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>提供服务</td>
+                  <td>创建和管理您的账户，提供您请求的产品和服务，处理交易，发送服务通知。</td>
+                </tr>
+                <tr>
+                  <td>改进服务</td>
+                  <td>分析使用模式，进行研究和调查，开发新功能，改进现有服务。</td>
+                </tr>
+                <tr>
+                  <td>个性化体验</td>
+                  <td>根据您的偏好、兴趣和行为定制内容，提供个性化推荐。</td>
+                </tr>
+                <tr>
+                  <td>沟通交流</td>
+                  <td>回应您的询问，提供客户支持，发送服务更新和管理通知。</td>
+                </tr>
+                <tr>
+                  <td>营销推广</td>
+                  <td>发送有关我们产品、服务和活动的信息，管理促销活动和调查。</td>
+                </tr>
+                <tr>
+                  <td>安全保障</td>
+                  <td>验证用户身份，防止欺诈和滥用，保护我们的用户和服务安全。</td>
+                </tr>
+                <tr>
+                  <td>法律合规</td>
+                  <td>遵守适用的法律法规，响应法律程序，保护我们的权利和财产。</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>我们会在必要的时间内保留您的个人信息，以实现本隐私政策中描述的目的，除非法律要求或允许更长的保留期限。</p>
+          </div>
+          
+          <div id="information-sharing" class="privacy-section">
+            <h3>4. 信息共享</h3>
+            <p>我们不会出售您的个人信息。我们可能会在以下情况下共享您的信息：</p>
+            <h4>4.1 经您同意的共享</h4>
+            <p>在获得您的明确同意后，我们可能会与第三方共享您的个人信息。</p>
+            
+            <h4>4.2 与服务提供商共享</h4>
+            <p>我们可能会与帮助我们提供和改进服务的第三方服务提供商共享信息，这些提供商包括：</p>
+            <ul>
+              <li>托管和云服务提供商</li>
+              <li>支付处理服务提供商</li>
+              <li>客户支持服务提供商</li>
+              <li>分析和数据处理服务提供商</li>
+              <li>营销和广告服务提供商</li>
+            </ul>
+            <p>这些服务提供商仅能出于提供服务的目的访问您的信息，并且他们有义务保护您的信息。</p>
+            
+            <h4>4.3 出于法律原因的共享</h4>
+            <p>如果我们有理由相信，披露信息是下列情况所必需的，我们可能会披露您的信息：</p>
+            <ul>
+              <li>遵守适用的法律、法规、法律程序或政府要求</li>
+              <li>执行我们的服务条款和其他协议</li>
+              <li>检测、防止或以其他方式解决欺诈、安全或技术问题</li>
+              <li>保护我们、我们的用户或公众的权利、财产或安全</li>
+            </ul>
+            
+            <h4>4.4 业务转让</h4>
+            <p>如果我们参与合并、收购、资产出售或破产程序，您的信息可能会作为商业资产转让。在这种情况下，我们会通知您，并说明您的信息将受到不同隐私政策的约束。</p>
+            
+            <h4>4.5 匿名和汇总信息</h4>
+            <p>我们可能会共享匿名或汇总信息，这些信息不能用于识别您的身份。例如，我们可能会发布关于服务使用趋势的报告。</p>
+          </div>
+          
+          <div id="information-storage" class="privacy-section">
+            <h3>5. 信息存储与安全</h3>
+            <p>我们重视您的个人信息安全，并采取合理的技术和组织措施来保护您的信息免受未经授权的访问、使用或披露。</p>
+            <h4>5.1 数据安全措施</h4>
+            <p>我们实施的安全措施包括但不限于：</p>
+            <ul>
+              <li>使用加密技术保护数据传输和存储</li>
+              <li>实施访问控制机制，限制对个人信息的访问</li>
+              <li>定期审查和更新我们的安全实践</li>
+              <li>对员工进行数据安全和隐私保护培训</li>
+            </ul>
+            <p>尽管我们采取了这些措施，但请注意，没有任何安全系统是绝对安全的。我们无法保证您的信息在传输或存储过程中绝对安全。</p>
+            
+            <h4>5.2 数据保留</h4>
+            <p>我们会在实现本隐私政策中描述的目的所需的时间内保留您的个人信息，除非法律要求或允许更长的保留期限。当不再需要您的个人信息时，我们会安全地删除或匿名化这些信息。</p>
+          </div>
+          
+          <div id="cookies" class="privacy-section">
+            <h3>6. Cookie和类似技术</h3>
+            <p>我们使用Cookie和类似技术来收集和存储信息，以提供更好的用户体验和服务。</p>
+            <h4>6.1 什么是Cookie</h4>
+            <p>Cookie是放置在您的设备上的小型文本文件，用于记住您的偏好、了解使用模式和提供个性化体验。我们还可能使用网络信标、像素标签和本地存储等类似技术。</p>
+            
+            <h4>6.2 我们如何使用Cookie</h4>
+            <p>我们使用Cookie和类似技术用于以下目的：</p>
+            <ul>
+              <li><strong>必要Cookie</strong>：这些Cookie对于网站的基本功能是必不可少的，例如登录、购物车和安全功能。</li>
+              <li><strong>偏好Cookie</strong>：这些Cookie使网站能够记住您的偏好设置，如语言选择和显示设置。</li>
+              <li><strong>统计Cookie</strong>：这些Cookie帮助我们了解访问者如何与网站互动，收集匿名统计数据以改进网站性能。</li>
+              <li><strong>营销Cookie</strong>：这些Cookie用于跟踪访问者在网站上的活动，以便提供相关广告和营销内容。</li>
+            </ul>
+            
+            <h4>6.3 控制Cookie</h4>
+            <p>大多数网络浏览器允许您控制Cookie的使用。您可以通过浏览器设置拒绝接受Cookie或在接收Cookie时得到通知。但请注意，如果您禁用某些Cookie，网站的某些功能可能无法正常工作。</p>
+          </div>
+          
+          <div id="user-rights" class="privacy-section">
+            <h3>7. 用户权利</h3>
+            <p>根据适用的数据保护法律，您可能拥有以下权利：</p>
+            <ul>
+              <li><strong>访问权</strong>：您有权获取我们持有的关于您的个人信息的副本。</li>
+              <li><strong>更正权</strong>：您有权要求更正不准确或不完整的个人信息。</li>
+              <li><strong>删除权</strong>：在某些情况下，您有权要求删除您的个人信息。</li>
+              <li><strong>限制处理权</strong>：在某些情况下，您有权要求限制对您个人信息的处理。</li>
+              <li><strong>数据可携权</strong>：您有权以结构化、常用和机器可读的格式接收您提供给我们的个人信息，并有权将这些信息传输给另一个控制者。</li>
+              <li><strong>反对权</strong>：在某些情况下，您有权反对处理您的个人信息。</li>
+              <li><strong>撤回同意权</strong>：如果我们基于您的同意处理个人信息，您有权随时撤回该同意。</li>
+            </ul>
+            <p>如需行使这些权利，请通过本政策末尾提供的联系方式与我们联系。我们将在适用法律规定的时间内回应您的请求。</p>
+          </div>
+          
+          <div id="children-privacy" class="privacy-section">
+            <h3>8. 儿童隐私</h3>
+            <p>我们的服务不面向13岁以下的儿童。我们不会故意收集13岁以下儿童的个人信息。如果您是父母或监护人，并且您认为您的孩子向我们提供了个人信息，请通过本政策末尾提供的联系方式与我们联系，我们将采取措施删除这些信息。</p>
+          </div>
+          
+          <div id="third-party" class="privacy-section">
+            <h3>9. 第三方链接</h3>
+            <p>我们的服务可能包含指向第三方网站、产品或服务的链接。这些第三方有自己的隐私政策，我们对这些网站的内容或隐私做法不负责任。我们建议您在提供个人信息之前阅读这些第三方的隐私政策。</p>
+          </div>
+          
+          <div id="international-transfer" class="privacy-section">
+            <h3>10. 国际数据传输</h3>
+            <p>我们可能会将您的个人信息传输并存储在中国境内外的服务器上。如果您位于中国境外，请注意，您的信息可能会被传输到中国，并在中国进行处理，中国的数据保护法律可能与您所在国家/地区的法律不同。</p>
+            <p>当我们传输您的个人信息到其他国家/地区时，我们会采取适当的措施来确保您的信息得到充分的保护，并符合适用的数据保护法律的要求。</p>
+          </div>
+          
+          <div id="changes" class="privacy-section">
+            <h3>11. 隐私政策变更</h3>
+            <p>我们可能会不时更新本隐私政策，以反映我们实践的变化或出于其他运营、法律或监管原因。更新后的隐私政策将在我们的网站上发布，并在发布时生效。</p>
+            <p>对本隐私政策的重大变更将通过网站通知或发送电子邮件通知您。我们鼓励您定期查看本隐私政策，以了解我们如何保护您的信息。</p>
+          </div>
+          
+          <div id="contact" class="privacy-section">
+            <h3>12. 联系我们</h3>
+            <p>如果您对本隐私政策或我们的隐私实践有任何疑问、意见或请求，请通过以下方式联系我们：</p>
+            <ul>
+              <li>电子邮件：privacy@ppt-online.com</li>
+              <li>电话：(010) 12345678</li>
+              <li>地址：北京市海淀区中关村大街1号</li>
+            </ul>
+            <p>我们将在合理的时间内回应您的请求。</p>
+          </div>
+          
+          <div class="last-updated">
+            <p>最后更新日期：2023年12月1日</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>关于我们</h5>
+          <p>PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>快速链接</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white">首页</a></li>
+            <li><a href="/templates.html" class="text-white">模板库</a></li>
+            <li><a href="/tutorials.html" class="text-white">教程中心</a></li>
+            <li><a href="/testimonials.html" class="text-white">用户评价</a></li>
+            <li><a href="/about.html" class="text-white">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>用户中心</h5>
+          <ul class="list-unstyled">
+            <li><a href="/login.html" class="text-white">登录</a></li>
+            <li><a href="/register.html" class="text-white">注册</a></li>
+            <li><a href="/profile.html" class="text-white">个人中心</a></li>
+            <li><a href="/downloads.html" class="text-white">我的下载</a></li>
+            <li><a href="/favorites.html" class="text-white">我的收藏</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5>联系我们</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> 地址：北京市海淀区中关村大街1号</li>
+            <li><i class="bi bi-telephone me-2"></i> 电话：(010) 12345678</li>
+            <li><i class="bi bi-envelope me-2"></i> 邮箱：contact@ppt-online.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-md-0">© 2023 PPT在线. 保留所有权利.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/terms.html" class="text-white me-3">使用条款</a>
+          <a href="/privacy.html" class="text-white">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化导航栏用户状态
+      AuthService.updateNavbar();
+      
+      // 退出登录按钮
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 滚动监听
+      const scrollSpy = () => {
+        const sections = document.querySelectorAll('.privacy-section');
+        const navLinks = document.querySelectorAll('.privacy-toc .nav-link');
+        
+        let current = '';
+        
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 120;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').substring(1) === current) {
+            link.classList.add('active');
+          }
+        });
+      };
+      
+      window.addEventListener('scroll', scrollSpy);
+      
+      // 初始化滚动监听
+      scrollSpy();
+      
+      // 平滑滚动
+      document.querySelectorAll('.privacy-toc .nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          window.scrollTo({
+            top: targetElement.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

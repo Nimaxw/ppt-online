@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT在线 - 管理后台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <!-- 引入Chart.js图表库 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin">PPT在线管理后台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin">控制面板</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/templates.html">模板管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/tutorials.html">教程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/users.html">用户管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/testimonials.html">评价管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/subscriptions.html">订阅管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/statistics.html">数据统计</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/" target="_blank">查看网站</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="admin-username">管理员</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid mt-4">
+    <!-- 内容区 -->
+    <main class="px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2">控制面板</h1>
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-btn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新数据
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <div class="card border-primary h-100">
+              <div class="card-body">
+                <h5 class="card-title">模板总数</h5>
+                <p class="card-text display-4" id="templates-count">0</p>
+                <a href="/admin/templates.html" class="btn btn-sm btn-primary">管理模板</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-success h-100">
+              <div class="card-body">
+                <h5 class="card-title">教程总数</h5>
+                <p class="card-text display-4" id="tutorials-count">0</p>
+                <a href="/admin/tutorials.html" class="btn btn-sm btn-success">管理教程</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-info h-100">
+              <div class="card-body">
+                <h5 class="card-title">用户总数</h5>
+                <p class="card-text display-4" id="users-count">0</p>
+                <a href="/admin/users.html" class="btn btn-sm btn-info">管理用户</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-warning h-100">
+              <div class="card-body">
+                <h5 class="card-title">订阅总数</h5>
+                <p class="card-text display-4" id="subscriptions-count">0</p>
+                <a href="/admin/subscriptions.html" class="btn btn-sm btn-warning">管理订阅</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 数据分析卡片 -->
+        <div class="row">
+          <div class="col-md-12 mb-4">
+            <div class="card border-secondary">
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="card-title">数据统计与分析</h5>
+                  <p class="card-text">查看网站访问量、用户增长、模板下载和订阅趋势等详细统计数据</p>
+                </div>
+                <div>
+                  <a href="/admin/statistics.html" class="btn btn-secondary">
+                    <i class="bi bi-graph-up"></i> 查看统计数据
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 访问量趋势图 -->
+        <div class="row mt-4">
+          <div class="col-md-12 mb-4">
+            <div class="card">
+              <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">最近7天访问量趋势</h5>
+                <a href="/admin/statistics.html" class="btn btn-sm btn-outline-primary">查看详细统计</a>
+              </div>
+              <div class="card-body">
+                <canvas id="visits-chart" height="100"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待处理事项 -->
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">待审核评价</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>用户</th>
+                        <th>评分</th>
+                        <th>内容</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pending-testimonials">
+                      <tr>
+                        <td colspan="4" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <a href="/admin/testimonials.html" class="btn btn-sm btn-outline-secondary">查看全部</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">最近注册用户</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>用户名</th>
+                        <th>邮箱</th>
+                        <th>注册时间</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-users">
+                      <tr>
+                        <td colspan="3" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <a href="/admin/users.html" class="btn btn-sm btn-outline-secondary">查看全部</a>
+              </div>
+            </div>
+        
+        <!-- 热门内容 -->
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">热门模板</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>模板名称</th>
+                        <th>分类</th>
+                        <th>下载量</th>
+                      </tr>
+                    </thead>
+                    <tbody id="popular-templates">
+                      <tr>
+                        <td colspan="3" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <a href="/admin/templates.html" class="btn btn-sm btn-outline-secondary">查看全部</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">热门教程</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>教程名称</th>
+                        <th>分类</th>
+                        <th>浏览量</th>
+                      </tr>
+                    </thead>
+                    <tbody id="popular-tutorials">
+                      <tr>
+                        <td colspan="3" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <a href="/admin/tutorials.html" class="btn btn-sm btn-outline-secondary">查看全部</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <!-- 登录检查模态框 -->
+  <div class="modal fade" id="login-modal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">管理员登录</h5>
+        </div>
+        <div class="modal-body">
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="email" class="form-label">邮箱</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">密码</label>
+              <input type="password" class="form-control" id="password" required>
+            </div>
+            <div class="alert alert-danger d-none" id="login-error"></div>
+            <button type="submit" class="btn btn-primary w-100">登录</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录且是管理员
+      if (!AuthService.isLoggedIn() || !AuthService.isAdmin()) {
+        // 显示登录模态框
+        const loginModal = new bootstrap.Modal(document.getElementById('login-modal'));
+        loginModal.show();
+      } else {
+        // 已登录，显示用户名
+        const user = AuthService.getUser();
+        document.getElementById('admin-username').textContent = user.username;
+        
+        // 加载控制面板数据
+        loadDashboardData();
+      }
+
+      // 登录表单提交
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorElement = document.getElementById('login-error');
+        
+        try {
+          errorElement.classList.add('d-none');
+          await AuthService.login(email, password);
+          
+          // 检查是否是管理员
+          if (!AuthService.isAdmin()) {
+            throw new Error('您没有管理员权限');
+          }
+          
+          // 登录成功，刷新页面
+          window.location.reload();
+        } catch (error) {
+          errorElement.textContent = error.message || '登录失败';
+          errorElement.classList.remove('d-none');
+        }
+      });
+
+      // 退出登录
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+
+      // 刷新数据
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadDashboardData();
+      });
+    });
+    
+    // 更新访问量趋势图
+    function updateVisitsChart(visitsData) {
+      const ctx = document.getElementById('visits-chart').getContext('2d');
+      
+      // 提取日期和访问量数据
+      const labels = visitsData.map(item => formatDate(item.date));
+      const data = visitsData.map(item => item.count);
+      
+      // 创建图表
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '访问量',
+            data: data,
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 2,
+            tension: 0.3,
+            pointRadius: 4,
+            pointBackgroundColor: 'rgba(75, 192, 192, 1)'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                precision: 0
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                title: function(tooltipItems) {
+                  return tooltipItems[0].label;
+                },
+                label: function(context) {
+                  return `访问量: ${context.raw}`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    // 格式化日期为 MM-DD 格式
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      return `${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+    }
+    
+    // 更新热门模板列表
+    function updatePopularTemplates(templates) {
+      const popularTemplatesElement = document.getElementById('popular-templates');
+      
+      if (!templates || templates.length === 0) {
+        popularTemplatesElement.innerHTML = '<tr><td colspan="3" class="text-center">暂无数据</td></tr>';
+        return;
+      }
+      
+      popularTemplatesElement.innerHTML = templates.map(template => `
+        <tr>
+          <td>${template.name}</td>
+          <td>${template.category || '未分类'}</td>
+          <td>${template.downloads || 0}</td>
+        </tr>
+      `).join('');
+    }
+    
+    // 更新热门教程列表
+    function updatePopularTutorials(tutorials) {
+      const popularTutorialsElement = document.getElementById('popular-tutorials');
+      
+      if (!tutorials || tutorials.length === 0) {
+        popularTutorialsElement.innerHTML = '<tr><td colspan="3" class="text-center">暂无数据</td></tr>';
+        return;
+      }
+      
+      popularTutorialsElement.innerHTML = tutorials.map(tutorial => `
+        <tr>
+          <td>${tutorial.title}</td>
+          <td>${tutorial.category || '未分类'}</td>
+          <td>${tutorial.views || 0}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 加载控制面板数据
+    async function loadDashboardData() {
+      try {
+        const token = AuthService.getToken();
+        
+        // 获取统计数据
+        const templatesPromise = API.Template.getAllTemplates({ limit: 1 });
+        const tutorialsPromise = API.Tutorial.getAllTutorials({ limit: 1 });
+        const usersPromise = API.User.getAllUsers({ limit: 1 }, token);
+        const subscriptionsPromise = API.Subscription.getAllSubscriptions({ limit: 1 }, token);
+        const statisticsPromise = API.Statistics.getStatistics({ days: 7 }, token);
+        
+        const [templates, tutorials, users, subscriptions, statistics] = await Promise.all([
+          templatesPromise, tutorialsPromise, usersPromise, subscriptionsPromise, statisticsPromise
+        ]);
+        
+        // 更新统计卡片
+        document.getElementById('templates-count').textContent = templates.pagination.total;
+        document.getElementById('tutorials-count').textContent = tutorials.pagination.total;
+        document.getElementById('users-count').textContent = users.pagination.total;
+        document.getElementById('subscriptions-count').textContent = subscriptions.pagination.total;
+        
+        // 更新访问量趋势图
+        if (statistics && statistics.visits_trend) {
+          updateVisitsChart(statistics.visits_trend);
+        }
+        
+        // 更新热门模板和教程
+        if (statistics && statistics.popular_templates && statistics.popular_tutorials) {
+          updatePopularTemplates(statistics.popular_templates);
+          updatePopularTutorials(statistics.popular_tutorials);
+        }
+        
+        // 获取待审核评价
+        const testimonials = await API.Testimonial.getAllTestimonials({ status: 'pending', limit: 5 });
+        const pendingTestimonialsElement = document.getElementById('pending-testimonials');
+        
+        if (testimonials.testimonials.length === 0) {
+          pendingTestimonialsElement.innerHTML = '<tr><td colspan="4" class="text-center">没有待审核的评价</td></tr>';
+        } else {
+          pendingTestimonialsElement.innerHTML = testimonials.testimonials.map(t => `
+            <tr>
+              <td>${t.username || '匿名用户'}</td>
+              <td>${'★'.repeat(t.rating)}</td>
+              <td>${t.content.length > 30 ? t.content.substring(0, 30) + '...' : t.content}</td>
+              <td>
+                <button class="btn btn-sm btn-success approve-btn" data-id="${t.id}">批准</button>
+                <button class="btn btn-sm btn-danger reject-btn" data-id="${t.id}">拒绝</button>
+              </td>
+            </tr>
+          `).join('');
+          
+          // 添加批准/拒绝按钮事件
+          document.querySelectorAll('.approve-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.getAttribute('data-id');
+              await API.Testimonial.updateTestimonialStatus(id, { status: 'approved' }, token);
+              loadDashboardData();
+            });
+          });
+          
+          document.querySelectorAll('.reject-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.getAttribute('data-id');
+              await API.Testimonial.updateTestimonialStatus(id, { status: 'rejected' }, token);
+              loadDashboardData();
+            });
+          });
+        }
+        
+        // 获取最近注册用户
+        const recentUsers = await API.User.getAllUsers({ limit: 5, page: 1 }, token);
+        const recentUsersElement = document.getElementById('recent-users');
+        
+        if (recentUsers.users.length === 0) {
+          recentUsersElement.innerHTML = '<tr><td colspan="3" class="text-center">没有用户数据</td></tr>';
+        } else {
+          recentUsersElement.innerHTML = recentUsers.users.map(u => `
+            <tr>
+              <td>${u.username}</td>
+              <td>${u.email}</td>
+              <td>${new Date(u.created_at).toLocaleString()}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (error) {
+        console.error('加载控制面板数据失败:', error);
+        alert('加载数据失败: ' + (error.message || '未知错误'));
+      }
+    }
+  </script>
+</body>
+</html>

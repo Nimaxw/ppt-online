@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 - PPT在线</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .about-section {
+      padding: 80px 0;
+    }
+    .about-section:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--bs-primary);
+      margin-bottom: 1rem;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 2px;
+      background-color: var(--bs-primary);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background-color: var(--bs-primary);
+    }
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    .contact-info i {
+      font-size: 1.5rem;
+      color: var(--bs-primary);
+      margin-right: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="images/logo.svg" alt="PPT在线" height="40">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/templates.html">模板库</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tutorials.html">教程中心</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/testimonials.html">用户评价</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/about.html">关于我们</a>
+          </li>
+        </ul>
+        <div class="d-flex" id="nav-user-section">
+          <!-- 未登录状态 -->
+          <div id="nav-guest" class="d-flex">
+            <a href="/login.html" class="btn btn-outline-primary me-2">登录</a>
+            <a href="/register.html" class="btn btn-primary">注册</a>
+          </div>
+          <!-- 已登录状态 -->
+          <div id="nav-user" class="dropdown d-none">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="nav-username">用户名</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/profile.html">个人中心</a></li>
+              <li><a class="dropdown-item" href="/downloads.html">我的下载</a></li>
+              <li><a class="dropdown-item" href="/favorites.html">我的收藏</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item admin-link d-none" href="/admin">管理后台</a></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 页面标题 -->
+  <div class="bg-primary text-white py-5 mt-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="fw-bold display-4">关于我们</h1>
+          <p class="lead">PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+        </div>
+        <div class="col-lg-4 text-center text-lg-end">
+          <img src="images/about-hero.svg" alt="关于我们" class="img-fluid" style="max-height: 200px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我们的使命 -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <img src="images/mission.svg" alt="我们的使命" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-4">我们的使命</h2>
+          <p class="lead">让每个人都能轻松制作出专业水准的演示文稿</p>
+          <p>在当今信息爆炸的时代，有效的沟通和信息传递变得尤为重要。我们相信，一份精美的PPT演示文稿能够帮助您更好地表达想法、分享知识、打动观众。</p>
+          <p>我们的使命是通过提供高质量的PPT模板和专业的制作教程，帮助每一位用户，无论是学生、教师、职场人士还是企业家，都能够轻松制作出专业水准的演示文稿，提升沟通效果，实现自己的目标。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我们的优势 -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">我们的优势</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="bi bi-palette"></i>
+              </div>
+              <h4 class="card-title">精美设计</h4>
+              <p class="card-text">我们的模板由专业设计师精心打造，注重美观与实用的完美结合，满足不同场景的演示需求。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="bi bi-book"></i>
+              </div>
+              <h4 class="card-title">专业教程</h4>
+              <p class="card-text">我们提供从入门到精通的PPT制作教程，帮助用户掌握专业的演示文稿制作技巧。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="feature-icon">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <h4 class="card-title">高效便捷</h4>
+              <p class="card-text">我们的平台操作简单，下载便捷，让您能够快速找到并使用所需的模板，提高工作效率。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我们的团队 -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">我们的团队</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="team-member mb-3">
+                <img src="images/team/ceo.jpg" alt="张明" class="mb-3">
+                <h4 class="card-title">吴珉明</h4>
+                <p class="text-muted">创始人 & CEO</p>
+                <p class="card-text">拥有10年PPT设计经验，曾为多家世界500强企业提供演示设计服务。</p>
+                <div class="social-links">
+                  <a href="#" class="text-muted me-2"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-muted me-2"><i class="bi bi-twitter"></i></a>
+                  <a href="#" class="text-muted"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="team-member mb-3">
+                <img src="images/team/designer.jpg" alt="李娜" class="mb-3">
+                <h4 class="card-title">李娜</h4>
+                <p class="text-muted">首席设计师</p>
+                <p class="card-text">毕业于中央美术学院，曾获多项国际设计大奖，负责平台模板的设计与质量把控。</p>
+                <div class="social-links">
+                  <a href="#" class="text-muted me-2"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-muted me-2"><i class="bi bi-twitter"></i></a>
+                  <a href="#" class="text-muted"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="team-member mb-3">
+                <img src="images/team/developer.jpg" alt="王强" class="mb-3">
+                <h4 class="card-title">王强</h4>
+                <p class="text-muted">技术总监</p>
+                <p class="card-text">拥有丰富的全栈开发经验，负责平台的技术架构和用户体验优化。</p>
+                <div class="social-links">
+                  <a href="#" class="text-muted me-2"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-muted me-2"><i class="bi bi-twitter"></i></a>
+                  <a href="#" class="text-muted"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+              <div class="team-member mb-3">
+                <img src="images/team/marketing.jpg" alt="赵琳" class="mb-3">
+                <h4 class="card-title">赵琳</h4>
+                <p class="text-muted">市场总监</p>
+                <p class="card-text">拥有丰富的市场营销经验，负责平台的品牌建设和用户增长策略。</p>
+                <div class="social-links">
+                  <a href="#" class="text-muted me-2"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-muted me-2"><i class="bi bi-twitter"></i></a>
+                  <a href="#" class="text-muted"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 发展历程 -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">发展历程</h2>
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>2018年 - 创立初期</h4>
+              <p>PPT在线正式成立，开始提供基础的PPT模板下载服务，团队仅有3人。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>2019年 - 业务扩展</h4>
+              <p>增加PPT教程板块，开始提供专业的PPT制作教程，用户数量突破10万。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>2020年 - 平台升级</h4>
+              <p>完成平台全面升级，优化用户体验，模板数量突破1000个，月活跃用户超过20万。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>2021年 - 品牌合作</h4>
+              <p>与多家知名企业建立合作关系，提供企业定制服务，团队扩展至15人。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>2022年 - 国际化发展</h4>
+              <p>开始拓展国际市场，提供多语言支持，用户遍布全球30多个国家和地区。</p>
+            </div>
+            <div class="timeline-item">
+              <h4>2023年 - 持续创新</h4>
+              <p>引入AI辅助设计功能，进一步提升用户体验，注册用户突破100万。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">联系我们</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <h4 class="mb-4">联系方式</h4>
+              <div class="contact-info d-flex align-items-center mb-3">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <h5 class="mb-0">地址</h5>
+                  <p class="mb-0">北京市天安门广场</p>
+                </div>
+              </div>
+              <div class="contact-info d-flex align-items-center mb-3">
+                <i class="bi bi-telephone"></i>
+                <div>
+                  <h5 class="mb-0">电话</h5>
+                  <p class="mb-0">(010) 12345678</p>
+                </div>
+              </div>
+              <div class="contact-info d-flex align-items-center mb-3">
+                <i class="bi bi-envelope"></i>
+                <div>
+                  <h5 class="mb-0">邮箱</h5>
+                  <p class="mb-0">contact@ppt-online.com</p>
+                </div>
+              </div>
+              <div class="contact-info d-flex align-items-center">
+                <i class="bi bi-clock"></i>
+                <div>
+                  <h5 class="mb-0">工作时间</h5>
+                  <p class="mb-0">周一至周五 9:00 - 18:00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <h4 class="mb-4">给我们留言</h4>
+              <form id="contact-form">
+                <div class="mb-3">
+                  <label for="name" class="form-label">您的姓名</label>
+                  <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">电子邮箱</label>
+                  <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">主题</label>
+                  <input type="text" class="form-control" id="subject" required>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">留言内容</label>
+                  <textarea class="form-control" id="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submit-message">
+                  <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="submit-spinner"></span>
+                  发送留言
+                </button>
+                <div class="alert alert-success mt-3 d-none" id="message-success">
+                  留言发送成功！我们会尽快回复您。
+                </div>
+                <div class="alert alert-danger mt-3 d-none" id="message-error">
+                  留言发送失败，请稍后重试。
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="about-section">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">常见问题</h2>
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  如何下载PPT模板？
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  注册并登录账号后，浏览模板库找到您喜欢的模板，点击"下载"按钮即可。免费用户每天有下载次数限制，升级为会员可享受无限下载特权。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  模板可以商用吗？
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  我们的模板分为个人版和商用版。个人版仅限个人非商业用途使用，商用版可用于商业项目。在下载页面会明确标注模板的使用授权类型。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  如何成为会员？
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  登录账号后，点击页面顶部的"升级会员"按钮，选择适合您的会员套餐，完成支付即可成为会员，享受更多特权。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  如何提交自己设计的模板？
+                </button>
+              </h2>
+              <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  我们欢迎优秀设计师提交原创模板。请发送您的作品样例至 submit@ppt-online.com，我们的设计团队会进行审核，通过后会与您联系商讨合作细节。
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingFive">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                  如何获取技术支持？
+                </button>
+              </h2>
+              <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  如果您在使用过程中遇到任何问题，可以通过以下方式获取支持：1. 查阅帮助中心的常见问题解答；2. 发送邮件至 support@ppt-online.com；3. 工作时间拨打客服热线 (010) 12345678。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>关于我们</h5>
+          <p>PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>快速链接</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white">首页</a></li>
+            <li><a href="/templates.html" class="text-white">模板库</a></li>
+            <li><a href="/tutorials.html" class="text-white">教程中心</a></li>
+            <li><a href="/testimonials.html" class="text-white">用户评价</a></li>
+            <li><a href="/about.html" class="text-white">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>用户中心</h5>
+          <ul class="list-unstyled">
+            <li><a href="/login.html" class="text-white">登录</a></li>
+            <li><a href="/register.html" class="text-white">注册</a></li>
+            <li><a href="/profile.html" class="text-white">个人中心</a></li>
+            <li><a href="/downloads.html" class="text-white">我的下载</a></li>
+            <li><a href="/favorites.html" class="text-white">我的收藏</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5>联系我们</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> 地址：北京市海淀区中关村大街1号</li>
+            <li><i class="bi bi-telephone me-2"></i> 电话：(010) 12345678</li>
+            <li><i class="bi bi-envelope me-2"></i> 邮箱：contact@ppt-online.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-md-0">© 2023 PPT在线. 保留所有权利.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/terms.html" class="text-white me-3">使用条款</a>
+          <a href="/privacy.html" class="text-white">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化导航栏用户状态
+      AuthService.updateNavbar();
+      
+      // 退出登录按钮
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 联系表单提交
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // 获取表单数据
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+        
+        // 显示加载状态
+        document.getElementById('submit-spinner').classList.remove('d-none');
+        document.getElementById('submit-message').disabled = true;
+        document.getElementById('message-success').classList.add('d-none');
+        document.getElementById('message-error').classList.add('d-none');
+        
+        try {
+          // 模拟API调用
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          
+          // 显示成功消息
+          document.getElementById('message-success').classList.remove('d-none');
+          
+          // 重置表单
+          document.getElementById('contact-form').reset();
+        } catch (error) {
+          // 显示错误消息
+          document.getElementById('message-error').classList.remove('d-none');
+          console.error('发送留言失败:', error);
+        } finally {
+          // 隐藏加载状态
+          document.getElementById('submit-spinner').classList.add('d-none');
+          document.getElementById('submit-message').disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

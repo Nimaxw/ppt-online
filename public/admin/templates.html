@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板管理 - PPT在线管理后台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin">PPT在线管理后台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/admin">控制面板</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/templates.html">模板管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/tutorials.html">教程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/users.html">用户管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/testimonials.html">评价管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/subscriptions.html">订阅管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/statistics.html">数据统计</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/" target="_blank">查看网站</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="admin-username">管理员</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid mt-4">
+    <!-- 内容区 -->
+    <main class="px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2">模板管理</h1>
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-btn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#category-modal">
+                <i class="bi bi-folder-plus"></i> 管理分类
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#template-modal">
+              <i class="bi bi-plus-circle"></i> 添加模板
+            </button>
+          </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-2">
+            <select class="form-select" id="category-filter">
+              <option value="">所有分类</option>
+              <!-- 分类选项将通过JavaScript动态添加 -->
+            </select>
+          </div>
+          <div class="col-md-3 mb-2">
+            <select class="form-select" id="featured-filter">
+              <option value="">全部模板</option>
+              <option value="true">精选模板</option>
+              <option value="false">普通模板</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-2">
+            <div class="input-group">
+              <input type="text" class="form-control" id="search-input" placeholder="搜索模板名称或描述...">
+              <button class="btn btn-outline-secondary" type="button" id="search-btn">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模板列表 -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>缩略图</th>
+                <th>名称</th>
+                <th>分类</th>
+                <th>下载次数</th>
+                <th>精选</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="templates-list">
+              <tr>
+                <td colspan="8" class="text-center">加载中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <nav aria-label="模板分页" class="mt-4">
+          <ul class="pagination justify-content-center" id="pagination">
+            <!-- 分页将通过JavaScript动态添加 -->
+          </ul>
+        </nav>
+      </main>
+  </div>
+
+  <!-- 分类管理模态框 -->
+  <div class="modal fade" id="category-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">模板分类管理</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <input type="text" class="form-control" id="new-category-name" placeholder="新分类名称">
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100" id="add-category-btn">添加分类</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>名称</th>
+                  <th>模板数量</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="categories-list">
+                <tr>
+                  <td colspan="4" class="text-center">加载中...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑分类模态框 -->
+  <div class="modal fade" id="edit-category-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">编辑分类</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-category-form">
+            <input type="hidden" id="edit-category-id">
+            <div class="mb-3">
+              <label for="edit-category-name" class="form-label">分类名称</label>
+              <input type="text" class="form-control" id="edit-category-name" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="save-category-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加/编辑模板模态框 -->
+  <div class="modal fade" id="template-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="template-modal-title">添加模板</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="template-form">
+            <input type="hidden" id="edit-template-id">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="template-name" class="form-label">模板名称</label>
+                <input type="text" class="form-control" id="template-name" required>
+              </div>
+              <div class="col-md-6">
+                <label for="template-category" class="form-label">分类</label>
+                <select class="form-select" id="template-category" required>
+                  <option value="">选择分类</option>
+                  <!-- 分类选项将通过JavaScript动态添加 -->
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="template-description" class="form-label">描述</label>
+              <textarea class="form-control" id="template-description" rows="3" required></textarea>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="template-file" class="form-label">模板文件 (.ppt/.pptx)</label>
+                <input type="file" class="form-control" id="template-file" accept=".ppt,.pptx">
+                <div id="template-file-info" class="form-text d-none">当前文件: <span></span></div>
+              </div>
+              <div class="col-md-6">
+                <label for="template-thumbnail" class="form-label">缩略图</label>
+                <input type="file" class="form-control" id="template-thumbnail" accept="image/*">
+                <div id="template-thumbnail-info" class="form-text d-none">当前缩略图: <span></span></div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="template-featured">
+                  <label class="form-check-label" for="template-featured">设为精选模板</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="template-free" checked>
+                  <label class="form-check-label" for="template-free">免费模板</label>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3" id="price-group" style="display: none;">
+              <label for="template-price" class="form-label">价格 (元)</label>
+              <input type="number" class="form-control" id="template-price" min="0" step="0.01" value="0">
+            </div>
+            <div class="alert alert-danger d-none" id="template-error"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="save-template-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查看模板模态框 -->
+  <div class="modal fade" id="view-template-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">模板详情</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-4 text-center">
+              <img id="view-thumbnail" src="" alt="模板缩略图" class="img-fluid mb-3">
+              <p><a id="view-download" href="" class="btn btn-primary" target="_blank">下载模板</a></p>
+            </div>
+            <div class="col-md-8">
+              <h4 id="view-name"></h4>
+              <p><strong>分类:</strong> <span id="view-category"></span></p>
+              <p><strong>下载次数:</strong> <span id="view-downloads"></span></p>
+              <p><strong>创建时间:</strong> <span id="view-created"></span></p>
+              <p><strong>价格:</strong> <span id="view-price"></span></p>
+              <p><strong>精选:</strong> <span id="view-featured"></span></p>
+              <p><strong>描述:</strong></p>
+              <p id="view-description"></p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+          <button type="button" class="btn btn-primary" id="edit-template-btn">编辑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认模态框 -->
+  <div class="modal fade" id="delete-confirm-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">确认删除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>您确定要删除 <strong id="delete-item-name"></strong> 吗？此操作不可撤销。</p>
+          <input type="hidden" id="delete-item-id">
+          <input type="hidden" id="delete-item-type">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-btn">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // 全局变量
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchQuery = '';
+    let categoryFilter = '';
+    let featuredFilter = '';
+    const limit = 10;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录且是管理员
+      if (!AuthService.isLoggedIn() || !AuthService.isAdmin()) {
+        window.location.href = '/admin';
+        return;
+      }
+      
+      // 显示用户名
+      const user = AuthService.getUser();
+      document.getElementById('admin-username').textContent = user.username;
+      
+      // 加载模板分类
+      loadCategories();
+      
+      // 加载模板列表
+      loadTemplates();
+      
+      // 退出登录
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 刷新按钮
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadTemplates();
+      });
+      
+      // 搜索按钮
+      document.getElementById('search-btn').addEventListener('click', () => {
+        searchQuery = document.getElementById('search-input').value.trim();
+        currentPage = 1;
+        loadTemplates();
+      });
+      
+      // 搜索输入框回车事件
+      document.getElementById('search-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchQuery = e.target.value.trim();
+          currentPage = 1;
+          loadTemplates();
+        }
+      });
+      
+      // 分类筛选
+      document.getElementById('category-filter').addEventListener('change', (e) => {
+        categoryFilter = e.target.value;
+        currentPage = 1;
+        loadTemplates();
+      });
+      
+      // 精选筛选
+      document.getElementById('featured-filter').addEventListener('change', (e) => {
+        featuredFilter = e.target.value;
+        currentPage = 1;
+        loadTemplates();
+      });
+      
+      // 添加分类按钮
+      document.getElementById('add-category-btn').addEventListener('click', addCategory);
+      
+      // 保存分类按钮
+      document.getElementById('save-category-btn').addEventListener('click', saveCategory);
+      
+      // 保存模板按钮
+      document.getElementById('save-template-btn').addEventListener('click', saveTemplate);
+      
+      // 确认删除按钮
+      document.getElementById('confirm-delete-btn').addEventListener('click', confirmDelete);
+      
+      // 编辑模板按钮
+      document.getElementById('edit-template-btn').addEventListener('click', () => {
+        const templateId = document.getElementById('view-template-modal').getAttribute('data-template-id');
+        prepareEditTemplate(templateId);
+        bootstrap.Modal.getInstance(document.getElementById('view-template-modal')).hide();
+      });
+      
+      // 免费/付费切换
+      document.getElementById('template-free').addEventListener('change', (e) => {
+        const priceGroup = document.getElementById('price-group');
+        if (e.target.checked) {
+          priceGroup.style.display = 'none';
+          document.getElementById('template-price').value = '0';
+        } else {
+          priceGroup.style.display = 'block';
+        }
+      });
+      
+      // 模板模态框显示事件
+      document.getElementById('template-modal').addEventListener('show.bs.modal', (e) => {
+        // 如果是添加模板，重置表单
+        if (!document.getElementById('edit-template-id').value) {
+          document.getElementById('template-form').reset();
+          document.getElementById('template-file').required = true;
+          document.getElementById('template-thumbnail').required = true;
+          document.getElementById('template-file-info').classList.add('d-none');
+          document.getElementById('template-thumbnail-info').classList.add('d-none');
+          document.getElementById('template-modal-title').textContent = '添加模板';
+        }
+      });
+    });
+    
+    // 加载模板分类
+    async function loadCategories() {
+      try {
+        const token = AuthService.getToken();
+        const response = await API.Template.getAllCategories();
+        const categories = response.categories || [];
+        
+        // 更新分类筛选下拉框
+        const categoryFilter = document.getElementById('category-filter');
+        categoryFilter.innerHTML = '<option value="">所有分类</option>';
+        categories.forEach(category => {
+          categoryFilter.innerHTML += `<option value="${category.id}">${category.name}</option>`;
+        });
+        
+        // 更新模板表单中的分类下拉框
+        const templateCategory = document.getElementById('template-category');
+        templateCategory.innerHTML = '<option value="">选择分类</option>';
+        categories.forEach(category => {
+          templateCategory.innerHTML += `<option value="${category.id}">${category.name}</option>`;
+        });
+        
+        // 更新分类管理列表
+        const categoriesList = document.getElementById('categories-list');
+        if (categories.length === 0) {
+          categoriesList.innerHTML = '<tr><td colspan="4" class="text-center">暂无分类</td></tr>';
+        } else {
+          categoriesList.innerHTML = categories.map(category => `
+            <tr>
+              <td>${category.id}</td>
+              <td>${category.name}</td>
+              <td>${category.template_count || 0}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary edit-category-btn" data-id="${category.id}" data-name="${category.name}">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-category-btn" data-id="${category.id}" data-name="${category.name}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+          
+          // 添加编辑分类按钮事件
+          document.querySelectorAll('.edit-category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const name = btn.getAttribute('data-name');
+              document.getElementById('edit-category-id').value = id;
+              document.getElementById('edit-category-name').value = name;
+              new bootstrap.Modal(document.getElementById('edit-category-modal')).show();
+            });
+          });
+          
+          // 添加删除分类按钮事件
+          document.querySelectorAll('.delete-category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const name = btn.getAttribute('data-name');
+              document.getElementById('delete-item-id').value = id;
+              document.getElementById('delete-item-name').textContent = name;
+              document.getElementById('delete-item-type').value = 'category';
+              new bootstrap.Modal(document.getElementById('delete-confirm-modal')).show();
+            });
+          });
+        }
+      } catch (error) {
+        console.error('加载分类失败:', error);
+        alert('加载分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 加载模板列表
+    async function loadTemplates() {
+      try {
+        const token = AuthService.getToken();
+        const params = {
+          page: currentPage,
+          limit: limit
+        };
+        
+        if (searchQuery) {
+          params.search = searchQuery;
+        }
+        
+        if (categoryFilter) {
+          params.category_id = categoryFilter;
+        }
+        
+        if (featuredFilter) {
+          params.featured = featuredFilter;
+        }
+        
+        const response = await API.Template.getAllTemplates(params);
+        const templates = response.templates;
+        const pagination = response.pagination;
+        
+        totalPages = Math.ceil(pagination.total / pagination.limit);
+        
+        const templatesList = document.getElementById('templates-list');
+        if (templates.length === 0) {
+          templatesList.innerHTML = '<tr><td colspan="8" class="text-center">暂无模板</td></tr>';
+        } else {
+          templatesList.innerHTML = templates.map(template => `
+            <tr>
+              <td>${template.id}</td>
+              <td>
+                <img src="${template.thumbnail_url || '../images/no-thumbnail.png'}" alt="${template.name}" width="50" height="50" class="img-thumbnail">
+              </td>
+              <td>${template.name}</td>
+              <td>${template.category_name || '未分类'}</td>
+              <td>${template.downloads || 0}</td>
+              <td>${template.featured ? '<span class="badge bg-success">是</span>' : '<span class="badge bg-secondary">否</span>'}</td>
+              <td>${new Date(template.created_at).toLocaleString()}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-info view-template-btn" data-id="${template.id}">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary edit-template-btn" data-id="${template.id}">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-template-btn" data-id="${template.id}" data-name="${template.name}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+          
+          // 添加查看模板按钮事件
+          document.querySelectorAll('.view-template-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              viewTemplate(id);
+            });
+          });
+          
+          // 添加编辑模板按钮事件
+          document.querySelectorAll('.edit-template-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              prepareEditTemplate(id);
+            });
+          });
+          
+          // 添加删除模板按钮事件
+          document.querySelectorAll('.delete-template-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const name = btn.getAttribute('data-name');
+              document.getElementById('delete-item-id').value = id;
+              document.getElementById('delete-item-name').textContent = name;
+              document.getElementById('delete-item-type').value = 'template';
+              new bootstrap.Modal(document.getElementById('delete-confirm-modal')).show();
+            });
+          });
+        }
+        
+        // 更新分页
+        updatePagination();
+      } catch (error) {
+        console.error('加载模板失败:', error);
+        alert('加载模板失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 更新分页
+    function updatePagination() {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      
+      // 上一页
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      const prevLink = document.createElement('a');
+      prevLink.className = 'page-link';
+      prevLink.href = '#';
+      prevLink.textContent = '上一页';
+      prevLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+          currentPage--;
+          loadTemplates();
+        }
+      });
+      prevLi.appendChild(prevLink);
+      pagination.appendChild(prevLi);
+      
+      // 页码
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + 4);
+      
+      for (let i = startPage; i <= endPage; i++) {
+        const pageLi = document.createElement('li');
+        pageLi.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        const pageLink = document.createElement('a');
+        pageLink.className = 'page-link';
+        pageLink.href = '#';
+        pageLink.textContent = i;
+        pageLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = i;
+          loadTemplates();
+        });
+        pageLi.appendChild(pageLink);
+        pagination.appendChild(pageLi);
+      }
+      
+      // 下一页
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}`;
+      const nextLink = document.createElement('a');
+      nextLink.className = 'page-link';
+      nextLink.href = '#';
+      nextLink.textContent = '下一页';
+      nextLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+          currentPage++;
+          loadTemplates();
+        }
+      });
+      nextLi.appendChild(nextLink);
+      pagination.appendChild(nextLi);
+    }
+    
+    // 添加分类
+    async function addCategory() {
+      try {
+        const token = AuthService.getToken();
+        const name = document.getElementById('new-category-name').value.trim();
+        
+        if (!name) {
+          alert('请输入分类名称');
+          return;
+        }
+        
+        await API.Template.createCategory({ name }, token);
+        document.getElementById('new-category-name').value = '';
+        loadCategories();
+      } catch (error) {
+        console.error('添加分类失败:', error);
+        alert('添加分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 保存分类
+    async function saveCategory() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('edit-category-id').value;
+        const name = document.getElementById('edit-category-name').value.trim();
+        
+        if (!name) {
+          alert('请输入分类名称');
+          return;
+        }
+        
+        await API.Template.updateCategory(id, { name }, token);
+        bootstrap.Modal.getInstance(document.getElementById('edit-category-modal')).hide();
+        loadCategories();
+      } catch (error) {
+        console.error('更新分类失败:', error);
+        alert('更新分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 查看模板
+    async function viewTemplate(id) {
+      try {
+        const token = AuthService.getToken();
+        const template = await API.Template.getTemplate(id);
+        
+        document.getElementById('view-template-modal').setAttribute('data-template-id', template.id);
+        document.getElementById('view-name').textContent = template.name;
+        document.getElementById('view-category').textContent = template.category_name || '未分类';
+        document.getElementById('view-downloads').textContent = template.downloads || 0;
+        document.getElementById('view-created').textContent = new Date(template.created_at).toLocaleString();
+        document.getElementById('view-price').textContent = template.price > 0 ? `¥${template.price}` : '免费';
+        document.getElementById('view-featured').textContent = template.featured ? '是' : '否';
+        document.getElementById('view-description').textContent = template.description;
+        document.getElementById('view-thumbnail').src = template.thumbnail_url || '../images/no-thumbnail.png';
+        document.getElementById('view-download').href = template.file_url;
+        
+        new bootstrap.Modal(document.getElementById('view-template-modal')).show();
+      } catch (error) {
+        console.error('获取模板详情失败:', error);
+        alert('获取模板详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 准备编辑模板
+    async function prepareEditTemplate(id) {
+      try {
+        const token = AuthService.getToken();
+        const template = await API.Template.getTemplate(id);
+        
+        document.getElementById('edit-template-id').value = template.id;
+        document.getElementById('template-name').value = template.name;
+        document.getElementById('template-category').value = template.category_id || '';
+        document.getElementById('template-description').value = template.description;
+        document.getElementById('template-featured').checked = template.featured;
+        
+        const isFree = template.price <= 0;
+        document.getElementById('template-free').checked = isFree;
+        document.getElementById('template-price').value = template.price || 0;
+        document.getElementById('price-group').style.display = isFree ? 'none' : 'block';
+        
+        // 显示当前文件信息
+        document.getElementById('template-file').required = false;
+        document.getElementById('template-thumbnail').required = false;
+        
+        const fileInfo = document.getElementById('template-file-info');
+        fileInfo.classList.remove('d-none');
+        fileInfo.querySelector('span').textContent = template.file_name || '未知文件名';
+        
+        const thumbnailInfo = document.getElementById('template-thumbnail-info');
+        thumbnailInfo.classList.remove('d-none');
+        thumbnailInfo.querySelector('span').textContent = template.thumbnail_url ? '已上传' : '未上传';
+        
+        document.getElementById('template-modal-title').textContent = '编辑模板';
+        new bootstrap.Modal(document.getElementById('template-modal')).show();
+      } catch (error) {
+        console.error('获取模板详情失败:', error);
+        alert('获取模板详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 保存模板
+    async function saveTemplate() {
+      try {
+        const token = AuthService.getToken();
+        const templateId = document.getElementById('edit-template-id').value;
+        const name = document.getElementById('template-name').value.trim();
+        const categoryId = document.getElementById('template-category').value;
+        const description = document.getElementById('template-description').value.trim();
+        const featured = document.getElementById('template-featured').checked;
+        const isFree = document.getElementById('template-free').checked;
+        const price = isFree ? 0 : parseFloat(document.getElementById('template-price').value) || 0;
+        const templateFile = document.getElementById('template-file').files[0];
+        const thumbnailFile = document.getElementById('template-thumbnail').files[0];
+        const errorElement = document.getElementById('template-error');
+        
+        errorElement.classList.add('d-none');
+        
+        if (!name || !categoryId || !description) {
+          errorElement.textContent = '请填写所有必填字段';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (!templateId && !templateFile) {
+          errorElement.textContent = '请上传模板文件';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (!templateId && !thumbnailFile) {
+          errorElement.textContent = '请上传缩略图';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('category_id', categoryId);
+        formData.append('description', description);
+        formData.append('featured', featured);
+        formData.append('price', price);
+        
+        if (templateFile) {
+          formData.append('template', templateFile);
+        }
+        
+        if (thumbnailFile) {
+          formData.append('thumbnail', thumbnailFile);
+        }
+        
+        if (templateId) {
+          // 更新模板
+          await API.Template.updateTemplate(templateId, formData, token);
+        } else {
+          // 创建模板
+          await API.Template.createTemplate(formData, token);
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('template-modal')).hide();
+        document.getElementById('template-form').reset();
+        document.getElementById('edit-template-id').value = '';
+        loadTemplates();
+      } catch (error) {
+        console.error('保存模板失败:', error);
+        const errorElement = document.getElementById('template-error');
+        errorElement.textContent = '保存模板失败: ' + (error.message || '未知错误');
+        errorElement.classList.remove('d-none');
+      }
+    }
+    
+    // 确认删除
+    async function confirmDelete() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('delete-item-id').value;
+        const type = document.getElementById('delete-item-type').value;
+        
+        if (type === 'category') {
+          await API.Template.deleteCategory(id, token);
+          loadCategories();
+        } else if (type === 'template') {
+          await API.Template.deleteTemplate(id, token);
+          loadTemplates();
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('delete-confirm-modal')).hide();
+      } catch (error) {
+        console.error('删除失败:', error);
+        alert('删除失败: ' + (error.message || '未知错误'));
+      }
+    }
+  </script>
+</body>
+</html>

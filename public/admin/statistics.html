@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据统计 - PPT在线管理后台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <!-- 引入Chart.js图表库 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin">PPT在线管理后台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/admin">控制面板</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/templates.html">模板管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/tutorials.html">教程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/users.html">用户管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/testimonials.html">评价管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/subscriptions.html">订阅管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/statistics.html">数据统计</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/" target="_blank">查看网站</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="admin-username">管理员</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid mt-4">
+    <!-- 内容区 -->
+    <main class="px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2">数据统计</h1>
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-btn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新数据
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="export-btn">
+                <i class="bi bi-download"></i> 导出报表
+              </button>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="period-dropdown" data-bs-toggle="dropdown">
+                <i class="bi bi-calendar3"></i> 最近30天
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="period-dropdown">
+                <li><a class="dropdown-item period-option" href="#" data-days="7">最近7天</a></li>
+                <li><a class="dropdown-item period-option active" href="#" data-days="30">最近30天</a></li>
+                <li><a class="dropdown-item period-option" href="#" data-days="90">最近90天</a></li>
+                <li><a class="dropdown-item period-option" href="#" data-days="365">最近一年</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" id="custom-period">自定义时间段</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 自定义时间段模态框 -->
+        <div class="modal fade" id="period-modal" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">选择时间段</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <form id="period-form">
+                  <div class="mb-3">
+                    <label for="start-date" class="form-label">开始日期</label>
+                    <input type="date" class="form-control" id="start-date" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="end-date" class="form-label">结束日期</label>
+                    <input type="date" class="form-control" id="end-date" required>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="apply-period-btn">应用</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-4">
+            <div class="card border-primary h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">总访问量</h6>
+                    <h5 class="card-title mb-0" id="total-visits">0</h5>
+                  </div>
+                  <div class="bg-primary bg-opacity-10 rounded-circle p-2">
+                    <i class="bi bi-eye fs-4 text-primary"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <span class="badge bg-success" id="visits-change">+0%</span>
+                  <small class="text-muted">相比上期</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-success h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">新增用户</h6>
+                    <h5 class="card-title mb-0" id="new-users">0</h5>
+                  </div>
+                  <div class="bg-success bg-opacity-10 rounded-circle p-2">
+                    <i class="bi bi-person-plus fs-4 text-success"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <span class="badge bg-success" id="users-change">+0%</span>
+                  <small class="text-muted">相比上期</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-info h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">模板下载量</h6>
+                    <h5 class="card-title mb-0" id="template-downloads">0</h5>
+                  </div>
+                  <div class="bg-info bg-opacity-10 rounded-circle p-2">
+                    <i class="bi bi-download fs-4 text-info"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <span class="badge bg-success" id="downloads-change">+0%</span>
+                  <small class="text-muted">相比上期</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="card border-warning h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">新增订阅</h6>
+                    <h5 class="card-title mb-0" id="new-subscriptions">0</h5>
+                  </div>
+                  <div class="bg-warning bg-opacity-10 rounded-circle p-2">
+                    <i class="bi bi-envelope-check fs-4 text-warning"></i>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <span class="badge bg-success" id="subscriptions-change">+0%</span>
+                  <small class="text-muted">相比上期</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="row mb-4">
+          <div class="col-md-8 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">访问量趋势</h5>
+              </div>
+              <div class="card-body">
+                <canvas id="visits-chart" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">用户分布</h5>
+              </div>
+              <div class="card-body">
+                <canvas id="users-chart" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">热门模板</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>模板名称</th>
+                        <th>下载次数</th>
+                        <th>转化率</th>
+                      </tr>
+                    </thead>
+                    <tbody id="popular-templates">
+                      <tr>
+                        <td colspan="3" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">热门教程</h5>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>教程名称</th>
+                        <th>浏览次数</th>
+                        <th>完成率</th>
+                      </tr>
+                    </thead>
+                    <tbody id="popular-tutorials">
+                      <tr>
+                        <td colspan="3" class="text-center">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">流量来源</h5>
+              </div>
+              <div class="card-body">
+                <canvas id="referrers-chart" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+  </div>
+
+  <!-- 登录检查模态框 -->
+  <div class="modal fade" id="login-modal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">管理员登录</h5>
+        </div>
+        <div class="modal-body">
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="email" class="form-label">邮箱</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">密码</label>
+              <input type="password" class="form-control" id="password" required>
+            </div>
+            <div class="alert alert-danger d-none" id="login-error"></div>
+            <button type="submit" class="btn btn-primary w-100">登录</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // 全局变量
+    let currentPeriod = 30; // 默认显示最近30天的数据
+    let startDate = null;
+    let endDate = null;
+    let visitsChart = null;
+    let usersChart = null;
+    let referrersChart = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录且是管理员
+      if (!AuthService.isLoggedIn() || !AuthService.isAdmin()) {
+        // 显示登录模态框
+        const loginModal = new bootstrap.Modal(document.getElementById('login-modal'));
+        loginModal.show();
+      } else {
+        // 已登录，显示用户名
+        const user = AuthService.getUser();
+        document.getElementById('admin-username').textContent = user.username;
+        
+        // 加载统计数据
+        loadStatisticsData();
+      }
+
+      // 登录表单提交
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorElement = document.getElementById('login-error');
+        
+        try {
+          errorElement.classList.add('d-none');
+          await AuthService.login(email, password);
+          
+          // 检查是否是管理员
+          if (!AuthService.isAdmin()) {
+            throw new Error('您没有管理员权限');
+          }
+          
+          // 登录成功，刷新页面
+          window.location.reload();
+        } catch (error) {
+          errorElement.textContent = error.message || '登录失败';
+          errorElement.classList.remove('d-none');
+        }
+      });
+
+      // 退出登录
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+
+      // 刷新数据
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadStatisticsData();
+      });
+
+      // 导出报表
+      document.getElementById('export-btn').addEventListener('click', () => {
+        exportReport();
+      });
+
+      // 时间段选择
+      document.querySelectorAll('.period-option').forEach(option => {
+        option.addEventListener('click', (e) => {
+          e.preventDefault();
+          const days = parseInt(e.target.getAttribute('data-days'));
+          currentPeriod = days;
+          startDate = null;
+          endDate = null;
+          document.getElementById('period-dropdown').innerHTML = `<i class="bi bi-calendar3"></i> 最近${days}天`;
+          document.querySelectorAll('.period-option').forEach(opt => opt.classList.remove('active'));
+          e.target.classList.add('active');
+          loadStatisticsData();
+        });
+      });
+
+      // 自定义时间段
+      document.getElementById('custom-period').addEventListener('click', (e) => {
+        e.preventDefault();
+        const today = new Date();
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+        
+        document.getElementById('start-date').value = formatDateForInput(thirtyDaysAgo);
+        document.getElementById('end-date').value = formatDateForInput(today);
+        
+        new bootstrap.Modal(document.getElementById('period-modal')).show();
+      });
+
+      // 应用自定义时间段
+      document.getElementById('apply-period-btn').addEventListener('click', () => {
+        const startDateInput = document.getElementById('start-date').value;
+        const endDateInput = document.getElementById('end-date').value;
+        
+        if (startDateInput && endDateInput) {
+          startDate = new Date(startDateInput);
+          endDate = new Date(endDateInput);
+          
+          if (startDate > endDate) {
+            alert('开始日期不能晚于结束日期');
+            return;
+          }
+          
+          const diffTime = Math.abs(endDate - startDate);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+          
+          currentPeriod = null;
+          document.getElementById('period-dropdown').innerHTML = `<i class="bi bi-calendar3"></i> 自定义(${diffDays}天)`;
+          document.querySelectorAll('.period-option').forEach(opt => opt.classList.remove('active'));
+          
+          bootstrap.Modal.getInstance(document.getElementById('period-modal')).hide();
+          loadStatisticsData();
+        }
+      });
+    });
+
+    // 加载统计数据
+    async function loadStatisticsData() {
+      try {
+        showLoading();
+        
+        // 构建日期参数
+        const params = {};
+        if (startDate && endDate) {
+          params.start_date = formatDateForAPI(startDate);
+          params.end_date = formatDateForAPI(endDate);
+        } else {
+          params.days = currentPeriod;
+        }
+        
+        // 调用API获取统计数据
+        const token = AuthService.getToken();
+        const statisticsData = await API.Statistics.getStatistics(params, token);
+        
+        // 更新统计卡片
+        updateStatisticsCards(statisticsData);
+        
+        // 更新图表
+        updateCharts(statisticsData);
+        
+        // 更新热门模板和教程表格
+        updatePopularItems(statisticsData);
+        
+        hideLoading();
+      } catch (error) {
+        hideLoading();
+        console.error('加载统计数据失败:', error);
+        showToast('加载统计数据失败: ' + (error.message || '未知错误'), 'error');
+      }
+    }
+
+    // 更新统计卡片
+    function updateStatisticsCards(response) {
+      const data = response.data || response; // 兼容不同的数据结构
+      document.getElementById('total-visits').textContent = data.summary.visits.toLocaleString();
+      document.getElementById('new-users').textContent = data.summary.new_users.toLocaleString();
+      document.getElementById('template-downloads').textContent = data.summary.downloads.toLocaleString();
+      document.getElementById('new-subscriptions').textContent = data.summary.subscriptions.toLocaleString();
+      
+      // 更新变化百分比
+      document.getElementById('visits-change').textContent = formatChangePercentage(data.summary.visits_change);
+      document.getElementById('users-change').textContent = formatChangePercentage(data.summary.users_change);
+      document.getElementById('downloads-change').textContent = formatChangePercentage(data.summary.downloads_change);
+      document.getElementById('subscriptions-change').textContent = formatChangePercentage(data.summary.subscriptions_change);
+      
+      // 设置变化百分比的颜色
+      setChangeColor('visits-change', data.summary.visits_change);
+      setChangeColor('users-change', data.summary.users_change);
+      setChangeColor('downloads-change', data.summary.downloads_change);
+      setChangeColor('subscriptions-change', data.summary.subscriptions_change);
+    }
+
+    // 更新图表
+    function updateCharts(response) {
+      const data = response.data || response; // 兼容不同的数据结构
+      // 访问量趋势图
+      updateVisitsChart(data.visits_trend);
+      
+      // 用户分布图
+      updateUsersChart(data.user_distribution);
+      
+      // 流量来源图
+      updateReferrersChart(data.traffic_sources);
+    }
+
+    // 更新访问量趋势图
+    function updateVisitsChart(data) {
+      const ctx = document.getElementById('visits-chart').getContext('2d');
+      
+      if (visitsChart) {
+        visitsChart.destroy();
+      }
+      
+      visitsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            {
+              label: '访问量',
+              data: data.visits,
+              borderColor: '#0d6efd',
+              backgroundColor: 'rgba(13, 110, 253, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4
+            },
+            {
+              label: '页面浏览量',
+              data: data.page_views,
+              borderColor: '#20c997',
+              backgroundColor: 'rgba(32, 201, 151, 0.1)',
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // 更新用户分布图
+    function updateUsersChart(data) {
+      const ctx = document.getElementById('users-chart').getContext('2d');
+      
+      if (usersChart) {
+        usersChart.destroy();
+      }
+      
+      usersChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            data: data.values,
+            backgroundColor: [
+              '#0d6efd',
+              '#6f42c1',
+              '#d63384',
+              '#fd7e14',
+              '#20c997'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'right',
+            }
+          }
+        }
+      });
+    }
+
+    // 更新流量来源图
+    function updateReferrersChart(data) {
+      const ctx = document.getElementById('referrers-chart').getContext('2d');
+      
+      if (referrersChart) {
+        referrersChart.destroy();
+      }
+      
+      referrersChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: '访问量',
+            data: data.values,
+            backgroundColor: [
+              'rgba(13, 110, 253, 0.7)',
+              'rgba(111, 66, 193, 0.7)',
+              'rgba(214, 51, 132, 0.7)',
+              'rgba(253, 126, 20, 0.7)',
+              'rgba(32, 201, 151, 0.7)',
+              'rgba(108, 117, 125, 0.7)'
+            ],
+            borderColor: [
+              'rgba(13, 110, 253, 1)',
+              'rgba(111, 66, 193, 1)',
+              'rgba(214, 51, 132, 1)',
+              'rgba(253, 126, 20, 1)',
+              'rgba(32, 201, 151, 1)',
+              'rgba(108, 117, 125, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // 更新热门模板和教程表格
+    function updatePopularItems(response) {
+      const data = response.data || response; // 兼容不同的数据结构
+      // 热门模板
+      const templatesTable = document.getElementById('popular-templates');
+      if (data.popular_templates.length === 0) {
+        templatesTable.innerHTML = '<tr><td colspan="3" class="text-center">暂无数据</td></tr>';
+      } else {
+        templatesTable.innerHTML = data.popular_templates.map(template => `
+          <tr>
+            <td>${template.name}</td>
+            <td>${template.downloads.toLocaleString()}</td>
+            <td>
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: ${template.conversion_rate}%"></div>
+              </div>
+              <small class="text-muted">${template.conversion_rate}%</small>
+            </td>
+          </tr>
+        `).join('');
+      }
+      
+      // 热门教程
+      const tutorialsTable = document.getElementById('popular-tutorials');
+      if (data.popular_tutorials.length === 0) {
+        tutorialsTable.innerHTML = '<tr><td colspan="3" class="text-center">暂无数据</td></tr>';
+      } else {
+        tutorialsTable.innerHTML = data.popular_tutorials.map(tutorial => `
+          <tr>
+            <td>${tutorial.name}</td>
+            <td>${tutorial.views.toLocaleString()}</td>
+            <td>
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-info" role="progressbar" style="width: ${tutorial.completion_rate}%"></div>
+              </div>
+              <small class="text-muted">${tutorial.completion_rate}%</small>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // 导出报表
+    async function exportReport() {
+      try {
+        showLoading();
+        
+        // 构建日期参数
+        const params = {};
+        if (startDate && endDate) {
+          params.start_date = formatDateForAPI(startDate);
+          params.end_date = formatDateForAPI(endDate);
+        } else {
+          params.days = currentPeriod;
+        }
+        
+        // 默认导出为PDF格式
+        params.format = 'pdf';
+        
+        // 调用API导出报表
+        const blob = await API.Statistics.exportReport(params);
+        
+        // 创建下载链接
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = `PPT在线统计报表_${new Date().toISOString().split('T')[0]}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        
+        // 清理
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        
+        hideLoading();
+        showToast('报表导出成功', 'success');
+      } catch (error) {
+        hideLoading();
+        console.error('导出报表失败:', error);
+        showToast('导出报表失败: ' + (error.message || '未知错误'), 'error');
+      }
+    }
+
+    // 格式化日期用于输入框
+    function formatDateForInput(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // 格式化日期用于API
+    function formatDateForAPI(date) {
+      return formatDateForInput(date);
+    }
+
+    // 格式化变化百分比
+    function formatChangePercentage(value) {
+      const sign = value >= 0 ? '+' : '';
+      return `${sign}${value.toFixed(1)}%`;
+    }
+
+    // 设置变化百分比的颜色
+    function setChangeColor(elementId, value) {
+      const element = document.getElementById(elementId);
+      if (value >= 0) {
+        element.classList.remove('bg-danger');
+        element.classList.add('bg-success');
+      } else {
+        element.classList.remove('bg-success');
+        element.classList.add('bg-danger');
+      }
+    }
+
+    // 显示加载中状态
+    function showLoading() {
+      document.getElementById('total-visits').innerHTML = '<div class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">Loading...</span></div>';
+      document.getElementById('new-users').innerHTML = '<div class="spinner-border spinner-border-sm text-success" role="status"><span class="visually-hidden">Loading...</span></div>';
+      document.getElementById('template-downloads').innerHTML = '<div class="spinner-border spinner-border-sm text-info" role="status"><span class="visually-hidden">Loading...</span></div>';
+      document.getElementById('new-subscriptions').innerHTML = '<div class="spinner-border spinner-border-sm text-warning" role="status"><span class="visually-hidden">Loading...</span></div>';
+      
+      document.getElementById('popular-templates').innerHTML = '<tr><td colspan="3" class="text-center">加载中...</td></tr>';
+      document.getElementById('popular-tutorials').innerHTML = '<tr><td colspan="3" class="text-center">加载中...</td></tr>';
+    }
+    
+    // 隐藏加载中状态
+    function hideLoading() {
+      // 加载完成后，状态会被更新为实际数据，无需额外操作
+    }
+  </script>
+</body>
+</html>

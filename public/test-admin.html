@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台认证测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 3px;
+            white-space: pre-wrap;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <h1>管理后台认证测试</h1>
+    
+    <div class="section">
+        <h3>当前认证状态</h3>
+        <button onclick="checkAuthStatus()">检查状态</button>
+        <button onclick="clearAuth()" style="background-color: #dc3545;">清除认证</button>
+        <div id="auth-status" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>登录测试</h3>
+        <input type="email" id="email" placeholder="邮箱" value="179413290@qq.com">
+        <input type="password" id="password" placeholder="密码" value="449872134z">
+        <button onclick="testLogin()">登录</button>
+        <div id="login-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>统计数据测试</h3>
+        <button onclick="testStatistics()">获取统计数据</button>
+        <div id="statistics-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>管理后台链接</h3>
+        <button onclick="openAdmin()">打开管理后台</button>
+        <div id="admin-result" class="result"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // 检查认证状态
+        function checkAuthStatus() {
+            const token = AuthService.getToken();
+            const user = AuthService.getUser();
+            
+            const status = {
+                hasToken: !!token,
+                tokenLength: token ? token.length : 0,
+                hasUser: !!user,
+                userInfo: user ? { username: user.username, email: user.email, role: user.role } : null
+            };
+            
+            document.getElementById('auth-status').textContent = JSON.stringify(status, null, 2);
+        }
+        
+        // 清除认证信息
+        function clearAuth() {
+            AuthService.clearAuth();
+            document.getElementById('auth-status').innerHTML = '<div style="color: green;">认证信息已清除</div>';
+            checkAuthStatus();
+        }
+        
+        // 测试登录
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await AuthService.login(email, password);
+                document.getElementById('login-result').innerHTML = 
+                    `<div style="color: green;">登录成功！\n${JSON.stringify(response, null, 2)}</div>`;
+                checkAuthStatus();
+            } catch (error) {
+                document.getElementById('login-result').innerHTML = 
+                    `<div style="color: red;">登录失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 测试统计数据
+        async function testStatistics() {
+            try {
+                const token = AuthService.getToken();
+                if (!token) {
+                    throw new Error('未找到访问令牌，请先登录');
+                }
+                
+                const statistics = await API.Statistics.getStatistics({ days: 7 }, token);
+                document.getElementById('statistics-result').innerHTML = 
+                    `<div style="color: green;">统计数据获取成功！\n${JSON.stringify(statistics, null, 2)}</div>`;
+            } catch (error) {
+                document.getElementById('statistics-result').innerHTML = 
+                    `<div style="color: red;">获取统计数据失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 打开管理后台
+        function openAdmin() {
+            const token = AuthService.getToken();
+            if (!token) {
+                document.getElementById('admin-result').innerHTML = 
+                    '<div style="color: red;">请先登录再访问管理后台</div>';
+                return;
+            }
+            
+            document.getElementById('admin-result').innerHTML = 
+                '<div style="color: blue;">正在打开管理后台...</div>';
+            window.open('/admin/', '_blank');
+        }
+        
+        // 页面加载时检查状态
+        window.onload = function() {
+            checkAuthStatus();
+        };
+    </script>
+</body>
+</html>

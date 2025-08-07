@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户评价 - PPT在线</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="images/logo.svg" alt="PPT在线" height="40">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/templates.html">模板库</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tutorials.html">教程中心</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/testimonials.html">用户评价</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about.html">关于我们</a>
+          </li>
+        </ul>
+        <div class="d-flex" id="nav-user-section">
+          <!-- 未登录状态 -->
+          <div id="nav-guest" class="d-flex">
+            <a href="/login.html" class="btn btn-outline-primary me-2">登录</a>
+            <a href="/register.html" class="btn btn-primary">注册</a>
+          </div>
+          <!-- 已登录状态 -->
+          <div id="nav-user" class="dropdown d-none">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="nav-username">用户名</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/profile.html">个人中心</a></li>
+              <li><a class="dropdown-item" href="/downloads.html">我的下载</a></li>
+              <li><a class="dropdown-item" href="/favorites.html">我的收藏</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item admin-link d-none" href="/admin">管理后台</a></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 页面标题 -->
+  <div class="bg-light py-5">
+    <div class="container">
+      <h1 class="fw-bold">用户评价</h1>
+      <p class="lead">了解其他用户对我们平台的真实评价和使用体验</p>
+    </div>
+  </div>
+
+  <!-- 评价内容 -->
+  <div class="container py-5">
+    <!-- 添加评价按钮 -->
+    <div class="row mb-5">
+      <div class="col-12 text-center">
+        <p class="mb-3">已经使用过我们的服务？分享您的体验，帮助其他用户做出选择</p>
+        <button class="btn btn-primary" id="add-testimonial-btn" data-bs-toggle="modal" data-bs-target="#testimonialModal">
+          <i class="bi bi-plus-circle me-2"></i>添加您的评价
+        </button>
+      </div>
+    </div>
+
+    <!-- 评价统计 -->
+    <div class="row mb-5">
+      <div class="col-md-6 offset-md-3">
+        <div class="card">
+          <div class="card-body text-center">
+            <h4 class="card-title mb-4">用户满意度</h4>
+            <div class="d-flex justify-content-center align-items-center mb-3">
+              <div class="display-4 fw-bold me-2" id="average-rating">0.0</div>
+              <div class="fs-4 text-warning">
+                <i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+            <p class="text-muted mb-4">基于 <span id="ratings-count">0</span> 个用户评价</p>
+            <div class="rating-bars">
+              <!-- 评分分布将通过JavaScript动态生成 -->
+              <div id="rating-distribution"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 筛选和排序 -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center">
+          <label for="rating-filter" class="me-2">筛选评分：</label>
+          <select class="form-select w-auto" id="rating-filter">
+            <option value="">全部评分</option>
+            <option value="5">5星</option>
+            <option value="4">4星</option>
+            <option value="3">3星</option>
+            <option value="2">2星</option>
+            <option value="1">1星</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="d-flex align-items-center justify-content-md-end">
+          <label for="sort-select" class="me-2">排序方式：</label>
+          <select class="form-select w-auto" id="sort-select">
+            <option value="newest">最新评价</option>
+            <option value="highest">评分从高到低</option>
+            <option value="lowest">评分从低到高</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 评价列表 -->
+    <div class="row g-4" id="testimonials-container">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">加载中...</span>
+        </div>
+        <p class="mt-3">正在加载评价...</p>
+      </div>
+    </div>
+
+    <!-- 分页 -->
+    <nav class="mt-5" id="pagination-container">
+      <ul class="pagination justify-content-center" id="pagination">
+        <!-- 分页将通过JavaScript动态生成 -->
+      </ul>
+    </nav>
+  </div>
+
+  <!-- 添加评价模态框 -->
+  <div class="modal fade" id="testimonialModal" tabindex="-1" aria-labelledby="testimonialModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="testimonialModalLabel">添加您的评价</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 未登录提示 -->
+          <div id="login-required" class="d-none">
+            <div class="text-center py-4">
+              <i class="bi bi-lock-fill fs-1 text-muted"></i>
+              <p class="mt-3">您需要登录才能添加评价</p>
+              <a href="/login.html" class="btn btn-primary mt-2">立即登录</a>
+              <p class="mt-2 small text-muted">还没有账号？<a href="/register.html">注册</a></p>
+            </div>
+          </div>
+          
+          <!-- 评价表单 -->
+          <form id="testimonial-form" class="d-none">
+            <div class="mb-3">
+              <label class="form-label">您的评分</label>
+              <div class="rating-input">
+                <i class="bi bi-star fs-4 rating-star" data-rating="1"></i>
+                <i class="bi bi-star fs-4 rating-star" data-rating="2"></i>
+                <i class="bi bi-star fs-4 rating-star" data-rating="3"></i>
+                <i class="bi bi-star fs-4 rating-star" data-rating="4"></i>
+                <i class="bi bi-star fs-4 rating-star" data-rating="5"></i>
+                <input type="hidden" id="rating-input" name="rating" value="0">
+              </div>
+              <div class="invalid-feedback" id="rating-error"></div>
+            </div>
+            <div class="mb-3">
+              <label for="title-input" class="form-label">标题</label>
+              <input type="text" class="form-control" id="title-input" name="title" placeholder="简短概括您的体验">
+              <div class="invalid-feedback" id="title-error"></div>
+            </div>
+            <div class="mb-3">
+              <label for="content-input" class="form-label">评价内容</label>
+              <textarea class="form-control" id="content-input" name="content" rows="4" placeholder="详细描述您的使用体验"></textarea>
+              <div class="invalid-feedback" id="content-error"></div>
+            </div>
+            <div class="alert alert-danger d-none" id="form-error"></div>
+          </form>
+          
+          <!-- 已提交评价提示 -->
+          <div id="already-submitted" class="d-none">
+            <div class="text-center py-4">
+              <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+              <p class="mt-3">您已经提交过评价</p>
+              <p class="text-muted">您可以在个人中心查看和编辑您的评价</p>
+              <a href="/profile.html" class="btn btn-outline-primary mt-2">前往个人中心</a>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" id="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="submit-testimonial-btn">
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="submit-spinner"></span>
+            提交评价
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 登录检查模态框 -->
+  <div class="modal fade" id="loginCheckModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">需要登录</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <i class="bi bi-lock-fill fs-1 mb-3 text-muted"></i>
+          <p>您需要登录才能执行此操作</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <a href="/login.html" class="btn btn-primary">立即登录</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>关于我们</h5>
+          <p>PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>快速链接</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white">首页</a></li>
+            <li><a href="/templates.html" class="text-white">模板库</a></li>
+            <li><a href="/tutorials.html" class="text-white">教程中心</a></li>
+            <li><a href="/testimonials.html" class="text-white">用户评价</a></li>
+            <li><a href="/about.html" class="text-white">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>用户中心</h5>
+          <ul class="list-unstyled">
+            <li><a href="/login.html" class="text-white">登录</a></li>
+            <li><a href="/register.html" class="text-white">注册</a></li>
+            <li><a href="/profile.html" class="text-white">个人中心</a></li>
+            <li><a href="/downloads.html" class="text-white">我的下载</a></li>
+            <li><a href="/favorites.html" class="text-white">我的收藏</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5>联系我们</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> 地址：北京市海淀区中关村大街1号</li>
+            <li><i class="bi bi-telephone me-2"></i> 电话：(010) 12345678</li>
+            <li><i class="bi bi-envelope me-2"></i> 邮箱：contact@ppt-online.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-md-0">© 2023 PPT在线. 保留所有权利.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/terms.html" class="text-white me-3">使用条款</a>
+          <a href="/privacy.html" class="text-white">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化导航栏用户状态
+      AuthService.updateNavbar();
+      
+      // 退出登录按钮
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 获取URL参数
+      const urlParams = new URLSearchParams(window.location.search);
+      const page = parseInt(urlParams.get('page')) || 1;
+      const rating = urlParams.get('rating');
+      const sort = urlParams.get('sort') || 'newest';
+      
+      // 设置初始筛选条件
+      if (rating) {
+        document.getElementById('rating-filter').value = rating;
+      }
+      
+      if (sort) {
+        document.getElementById('sort-select').value = sort;
+      }
+      
+      // 加载评价统计
+      loadTestimonialStats();
+      
+      // 加载评价列表
+      loadTestimonials(page, rating, sort);
+      
+      // 评分筛选事件
+      document.getElementById('rating-filter').addEventListener('change', () => {
+        const ratingFilter = document.getElementById('rating-filter').value;
+        updateUrlAndReload({ rating: ratingFilter, page: 1 });
+      });
+      
+      // 排序方式改变事件
+      document.getElementById('sort-select').addEventListener('change', () => {
+        const sortSelect = document.getElementById('sort-select').value;
+        updateUrlAndReload({ sort: sortSelect, page: 1 });
+      });
+      
+      // 添加评价模态框显示事件
+      document.getElementById('testimonialModal').addEventListener('show.bs.modal', async () => {
+        // 检查用户是否登录
+        if (!AuthService.isLoggedIn()) {
+          document.getElementById('login-required').classList.remove('d-none');
+          document.getElementById('testimonial-form').classList.add('d-none');
+          document.getElementById('already-submitted').classList.add('d-none');
+          document.getElementById('modal-footer').classList.add('d-none');
+          return;
+        }
+        
+        try {
+          // 检查用户是否已提交评价
+          const response = await API.Testimonial.getCurrentUserTestimonial();
+          
+          if (response.testimonial) {
+            // 用户已提交评价
+            document.getElementById('login-required').classList.add('d-none');
+            document.getElementById('testimonial-form').classList.add('d-none');
+            document.getElementById('already-submitted').classList.remove('d-none');
+            document.getElementById('modal-footer').classList.add('d-none');
+          } else {
+            // 用户未提交评价，显示表单
+            document.getElementById('login-required').classList.add('d-none');
+            document.getElementById('testimonial-form').classList.remove('d-none');
+            document.getElementById('already-submitted').classList.add('d-none');
+            document.getElementById('modal-footer').classList.remove('d-none');
+            
+            // 重置表单
+            resetTestimonialForm();
+          }
+        } catch (error) {
+          console.error('检查用户评价失败:', error);
+          // 显示表单，让用户尝试提交
+          document.getElementById('login-required').classList.add('d-none');
+          document.getElementById('testimonial-form').classList.remove('d-none');
+          document.getElementById('already-submitted').classList.add('d-none');
+          document.getElementById('modal-footer').classList.remove('d-none');
+          
+          // 重置表单
+          resetTestimonialForm();
+        }
+      });
+      
+      // 评分星星点击事件
+      document.querySelectorAll('.rating-star').forEach(star => {
+        star.addEventListener('click', () => {
+          const rating = parseInt(star.getAttribute('data-rating'));
+          document.getElementById('rating-input').value = rating;
+          
+          // 更新星星显示
+          document.querySelectorAll('.rating-star').forEach((s, index) => {
+            if (index < rating) {
+              s.classList.remove('bi-star');
+              s.classList.add('bi-star-fill', 'text-warning');
+            } else {
+              s.classList.remove('bi-star-fill', 'text-warning');
+              s.classList.add('bi-star');
+            }
+          });
+          
+          // 清除错误提示
+          document.getElementById('rating-error').textContent = '';
+          document.querySelectorAll('.rating-star').forEach(s => {
+            s.classList.remove('is-invalid');
+          });
+        });
+      });
+      
+      // 提交评价按钮点击事件
+      document.getElementById('submit-testimonial-btn').addEventListener('click', async () => {
+        // 检查用户是否登录
+        if (!AuthService.isLoggedIn()) {
+          const loginCheckModal = new bootstrap.Modal(document.getElementById('loginCheckModal'));
+          loginCheckModal.show();
+          return;
+        }
+        
+        // 获取表单数据
+        const rating = parseInt(document.getElementById('rating-input').value);
+        const title = document.getElementById('title-input').value.trim();
+        const content = document.getElementById('content-input').value.trim();
+        
+        // 表单验证
+        let isValid = true;
+        
+        // 验证评分
+        if (rating < 1 || rating > 5) {
+          document.getElementById('rating-error').textContent = '请选择评分';
+          document.querySelectorAll('.rating-star').forEach(s => {
+            s.classList.add('is-invalid');
+          });
+          isValid = false;
+        } else {
+          document.getElementById('rating-error').textContent = '';
+          document.querySelectorAll('.rating-star').forEach(s => {
+            s.classList.remove('is-invalid');
+          });
+        }
+        
+        // 验证标题
+        if (!title) {
+          document.getElementById('title-input').classList.add('is-invalid');
+          document.getElementById('title-error').textContent = '请输入标题';
+          isValid = false;
+        } else if (title.length > 100) {
+          document.getElementById('title-input').classList.add('is-invalid');
+          document.getElementById('title-error').textContent = '标题不能超过100个字符';
+          isValid = false;
+        } else {
+          document.getElementById('title-input').classList.remove('is-invalid');
+          document.getElementById('title-error').textContent = '';
+        }
+        
+        // 验证内容
+        if (!content) {
+          document.getElementById('content-input').classList.add('is-invalid');
+          document.getElementById('content-error').textContent = '请输入评价内容';
+          isValid = false;
+        } else if (content.length < 10) {
+          document.getElementById('content-input').classList.add('is-invalid');
+          document.getElementById('content-error').textContent = '评价内容不能少于10个字符';
+          isValid = false;
+        } else if (content.length > 1000) {
+          document.getElementById('content-input').classList.add('is-invalid');
+          document.getElementById('content-error').textContent = '评价内容不能超过1000个字符';
+          isValid = false;
+        } else {
+          document.getElementById('content-input').classList.remove('is-invalid');
+          document.getElementById('content-error').textContent = '';
+        }
+        
+        if (!isValid) {
+          return;
+        }
+        
+        // 显示加载状态
+        document.getElementById('submit-spinner').classList.remove('d-none');
+        document.getElementById('submit-testimonial-btn').disabled = true;
+        document.getElementById('form-error').classList.add('d-none');
+        
+        try {
+          // 提交评价
+          await API.Testimonial.createTestimonial({
+            rating,
+            title,
+            content
+          });
+          
+          // 关闭模态框
+          const modal = bootstrap.Modal.getInstance(document.getElementById('testimonialModal'));
+          modal.hide();
+          
+          // 重新加载评价列表和统计
+          loadTestimonialStats();
+          loadTestimonials(1);
+          
+          // 显示成功提示
+          alert('评价提交成功，感谢您的反馈！');
+        } catch (error) {
+          console.error('提交评价失败:', error);
+          
+          // 显示错误提示
+          document.getElementById('form-error').textContent = error.message || '提交评价失败，请稍后重试';
+          document.getElementById('form-error').classList.remove('d-none');
+        } finally {
+          // 隐藏加载状态
+          document.getElementById('submit-spinner').classList.add('d-none');
+          document.getElementById('submit-testimonial-btn').disabled = false;
+        }
+      });
+    });
+    
+    // 重置评价表单
+    function resetTestimonialForm() {
+      document.getElementById('rating-input').value = 0;
+      document.getElementById('title-input').value = '';
+      document.getElementById('content-input').value = '';
+      
+      // 重置星星显示
+      document.querySelectorAll('.rating-star').forEach(star => {
+        star.classList.remove('bi-star-fill', 'text-warning', 'is-invalid');
+        star.classList.add('bi-star');
+      });
+      
+      // 清除错误提示
+      document.getElementById('rating-error').textContent = '';
+      document.getElementById('title-error').textContent = '';
+      document.getElementById('content-error').textContent = '';
+      document.getElementById('form-error').classList.add('d-none');
+      
+      // 移除表单验证样式
+      document.getElementById('title-input').classList.remove('is-invalid');
+      document.getElementById('content-input').classList.remove('is-invalid');
+    }
+    
+    // 加载评价统计
+    async function loadTestimonialStats() {
+      try {
+        const response = await API.Testimonial.getTestimonialStats();
+        const stats = response.stats;
+        
+        // 更新平均评分和评价数量
+        document.getElementById('average-rating').textContent = stats.average_rating.toFixed(1);
+        document.getElementById('ratings-count').textContent = stats.total_count;
+        
+        // 更新评分分布
+        const ratingDistribution = document.getElementById('rating-distribution');
+        let distributionHtml = '';
+        
+        for (let i = 5; i >= 1; i--) {
+          const count = stats.distribution[i] || 0;
+          const percentage = stats.total_count > 0 ? (count / stats.total_count * 100) : 0;
+          
+          distributionHtml += `
+            <div class="d-flex align-items-center mb-2">
+              <div class="me-2 text-nowrap">${i} <i class="bi bi-star-fill text-warning small"></i></div>
+              <div class="progress flex-grow-1" style="height: 8px;">
+                <div class="progress-bar bg-warning" role="progressbar" style="width: ${percentage}%" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <div class="ms-2 text-nowrap small text-muted">${count}</div>
+            </div>
+          `;
+        }
+        
+        ratingDistribution.innerHTML = distributionHtml;
+      } catch (error) {
+        console.error('加载评价统计失败:', error);
+      }
+    }
+    
+    // 加载评价列表
+    async function loadTestimonials(page = 1, rating = null, sort = 'newest') {
+      try {
+        const params = {
+          page,
+          limit: 6,
+          status: 'approved' // 只显示已批准的评价
+        };
+        
+        if (rating) {
+          params.rating = rating;
+        }
+        
+        if (sort) {
+          params.sort = sort;
+        }
+        
+        const response = await API.Testimonial.getAllTestimonials(params);
+        const testimonials = response.testimonials;
+        const total = response.total;
+        const totalPages = response.total_pages;
+        
+        const testimonialsContainer = document.getElementById('testimonials-container');
+        
+        if (testimonials.length === 0) {
+          testimonialsContainer.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i class="bi bi-chat-square-text fs-1 text-muted"></i>
+              <p class="mt-3">暂无评价</p>
+              <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#testimonialModal">
+                <i class="bi bi-plus-circle me-2"></i>成为第一个评价的用户
+              </button>
+            </div>
+          `;
+          
+          // 隐藏分页
+          document.getElementById('pagination-container').classList.add('d-none');
+          
+          return;
+        }
+        
+        // 显示分页
+        document.getElementById('pagination-container').classList.remove('d-none');
+        
+        // 生成评价卡片
+        testimonialsContainer.innerHTML = testimonials.map(testimonial => `
+          <div class="col-md-6 col-lg-4">
+            <div class="card testimonial-card h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="testimonial-rating">
+                    ${Array(5).fill(0).map((_, i) => 
+                      i < testimonial.rating ? 
+                        '<i class="bi bi-star-fill text-warning"></i>' : 
+                        '<i class="bi bi-star text-muted"></i>'
+                    ).join('')}
+                  </div>
+                  <small class="text-muted">${formatDate(testimonial.created_at)}</small>
+                </div>
+                <h5 class="card-title">${testimonial.title}</h5>
+                <p class="card-text">${testimonial.content}</p>
+                <div class="d-flex align-items-center mt-3">
+                  <div class="testimonial-user">
+                    <i class="bi bi-person-circle fs-4 me-2"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0">${testimonial.user.username}</h6>
+                    <small class="text-muted">${testimonial.user.role === 'admin' ? '管理员' : '用户'}</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        
+        // 生成分页
+        generatePagination(page, totalPages);
+      } catch (error) {
+        console.error('加载评价失败:', error);
+        document.getElementById('testimonials-container').innerHTML = `
+          <div class="col-12 text-center py-5">
+            <p class="text-danger">加载评价失败，请稍后重试</p>
+          </div>
+        `;
+      }
+    }
+    
+    // 生成分页
+    function generatePagination(currentPage, totalPages) {
+      const pagination = document.getElementById('pagination');
+      
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+      
+      let html = '';
+      
+      // 上一页按钮
+      html += `
+        <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+          <a class="page-link" href="#" data-page="${currentPage - 1}" aria-label="上一页">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+      `;
+      
+      // 页码按钮
+      const maxVisiblePages = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+      let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+      
+      if (endPage - startPage + 1 < maxVisiblePages) {
+        startPage = Math.max(1, endPage - maxVisiblePages + 1);
+      }
+      
+      // 第一页
+      if (startPage > 1) {
+        html += `
+          <li class="page-item">
+            <a class="page-link" href="#" data-page="1">1</a>
+          </li>
+        `;
+        
+        if (startPage > 2) {
+          html += `
+            <li class="page-item disabled">
+              <a class="page-link" href="#">...</a>
+            </li>
+          `;
+        }
+      }
+      
+      // 页码
+      for (let i = startPage; i <= endPage; i++) {
+        html += `
+          <li class="page-item ${i === currentPage ? 'active' : ''}">
+            <a class="page-link" href="#" data-page="${i}">${i}</a>
+          </li>
+        `;
+      }
+      
+      // 最后一页
+      if (endPage < totalPages) {
+        if (endPage < totalPages - 1) {
+          html += `
+            <li class="page-item disabled">
+              <a class="page-link" href="#">...</a>
+            </li>
+          `;
+        }
+        
+        html += `
+          <li class="page-item">
+            <a class="page-link" href="#" data-page="${totalPages}">${totalPages}</a>
+          </li>
+        `;
+      }
+      
+      // 下一页按钮
+      html += `
+        <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+          <a class="page-link" href="#" data-page="${currentPage + 1}" aria-label="下一页">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      `;
+      
+      pagination.innerHTML = html;
+      
+      // 添加分页点击事件
+      document.querySelectorAll('.page-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          if (link.parentElement.classList.contains('disabled')) {
+            return;
+          }
+          
+          const page = link.getAttribute('data-page');
+          if (page) {
+            updateUrlAndReload({ page });
+          }
+        });
+      });
+    }
+    
+    // 更新URL参数并重新加载
+    function updateUrlAndReload(params) {
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      // 更新参数
+      Object.entries(params).forEach(([key, value]) => {
+        if (value) {
+          urlParams.set(key, value);
+        } else {
+          urlParams.delete(key);
+        }
+      });
+      
+      // 构建新URL
+      const newUrl = `${window.location.pathname}?${urlParams.toString()}`;
+      
+      // 更新URL并重新加载
+      window.location.href = newUrl;
+    }
+    
+    // 格式化日期
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString();
+    }
+  </script>
+</body>
+</html>

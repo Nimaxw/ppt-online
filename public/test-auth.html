@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>认证测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            white-space: pre-wrap;
+        }
+        input {
+            margin: 5px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>认证测试页面</h1>
+    
+    <div class="section">
+        <h3>当前状态</h3>
+        <button onclick="showCurrentStatus()">显示当前状态</button>
+        <button onclick="clearAuth()" style="background-color: #dc3545; margin-left: 10px;">清除认证信息</button>
+        <div id="status-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>登录测试</h3>
+        <input type="email" id="email" placeholder="邮箱" value="179413290@qq.com">
+         <input type="password" id="password" placeholder="密码" value="449872134z">
+        <button onclick="testLogin()">测试登录</button>
+        <div id="login-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>获取用户信息测试</h3>
+        <button onclick="testGetCurrentUser()">测试获取用户信息</button>
+        <div id="user-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>直接API测试</h3>
+        <button onclick="testDirectAPI()">直接测试 /api/auth/me</button>
+        <div id="api-result" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>清除数据</h3>
+        <button onclick="clearAuth()">清除认证信息</button>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        function showCurrentStatus() {
+            const token = localStorage.getItem('ppt_auth_token');
+            const user = localStorage.getItem('ppt_user_info');
+            const isLoggedIn = AuthService.isLoggedIn();
+            
+            const status = {
+                token: token ? token.substring(0, 50) + '...' : 'null',
+                user: user ? JSON.parse(user) : 'null',
+                isLoggedIn: isLoggedIn
+            };
+            
+            document.getElementById('status-result').textContent = JSON.stringify(status, null, 2);
+        }
+        
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                console.log('开始登录测试...');
+                const response = await AuthService.login(email, password);
+                console.log('登录响应:', response);
+                
+                document.getElementById('login-result').textContent = 
+                    '登录成功:\n' + JSON.stringify(response, null, 2);
+                    
+                // 显示更新后的状态
+                showCurrentStatus();
+            } catch (error) {
+                console.error('登录失败:', error);
+                document.getElementById('login-result').textContent = 
+                    '登录失败:\n' + error.message;
+            }
+        }
+        
+        async function testGetCurrentUser() {
+            try {
+                console.log('开始获取用户信息测试...');
+                const user = await AuthService.getCurrentUser();
+                console.log('用户信息:', user);
+                
+                document.getElementById('user-result').textContent = 
+                    '获取用户信息成功:\n' + JSON.stringify(user, null, 2);
+            } catch (error) {
+                console.error('获取用户信息失败:', error);
+                document.getElementById('user-result').textContent = 
+                    '获取用户信息失败:\n' + error.message;
+            }
+        }
+        
+        async function testDirectAPI() {
+            const token = localStorage.getItem('ppt_auth_token');
+            
+            try {
+                console.log('直接测试API...');
+                console.log('使用token:', token ? token.substring(0, 50) + '...' : 'null');
+                
+                const response = await fetch('/api/auth/me', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': token ? `Bearer ${token}` : ''
+                    }
+                });
+                
+                console.log('响应状态:', response.status);
+                const result = await response.json();
+                console.log('响应数据:', result);
+                
+                if (response.ok) {
+                    document.getElementById('api-result').textContent = 
+                        '直接API调用成功:\n' + JSON.stringify(result, null, 2);
+                } else {
+                    document.getElementById('api-result').textContent = 
+                        '直接API调用失败:\n' + JSON.stringify(result, null, 2);
+                }
+            } catch (error) {
+                console.error('直接API调用错误:', error);
+                document.getElementById('api-result').textContent = 
+                    '直接API调用错误:\n' + error.message;
+            }
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('ppt_auth_token');
+            localStorage.removeItem('ppt_user_info');
+            document.getElementById('status-result').innerHTML = '<div style="color: green;">认证信息已清除，请重新登录</div>';
+            document.getElementById('login-result').textContent = '';
+            document.getElementById('user-result').textContent = '';
+            document.getElementById('api-result').textContent = '';
+            showCurrentStatus();
+        }
+        
+        // 页面加载时显示当前状态
+        document.addEventListener('DOMContentLoaded', function() {
+            showCurrentStatus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用条款 - PPT在线</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .terms-section {
+      margin-bottom: 2.5rem;
+    }
+    .terms-section h3 {
+      margin-bottom: 1.5rem;
+      color: var(--bs-primary);
+    }
+    .terms-section h4 {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .terms-section ul, .terms-section ol {
+      margin-bottom: 1.5rem;
+    }
+    .terms-section li {
+      margin-bottom: 0.5rem;
+    }
+    .terms-toc {
+      position: sticky;
+      top: 100px;
+    }
+    .terms-toc .nav-link {
+      padding: 0.5rem 1rem;
+      color: #495057;
+    }
+    .terms-toc .nav-link.active {
+      color: var(--bs-primary);
+      font-weight: 500;
+      border-left: 2px solid var(--bs-primary);
+    }
+    .terms-toc .nav-link:hover {
+      color: var(--bs-primary);
+    }
+    .terms-content {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .terms-header {
+      padding: 3rem 0;
+      background-color: #f8f9fa;
+    }
+    .last-updated {
+      font-style: italic;
+      color: #6c757d;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="images/logo.svg" alt="PPT在线" height="40">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/templates.html">模板库</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tutorials.html">教程中心</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/testimonials.html">用户评价</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about.html">关于我们</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact.html">联系我们</a>
+          </li>
+        </ul>
+        <div class="d-flex" id="nav-user-section">
+          <!-- 未登录状态 -->
+          <div id="nav-guest" class="d-flex">
+            <a href="/login.html" class="btn btn-outline-primary me-2">登录</a>
+            <a href="/register.html" class="btn btn-primary">注册</a>
+          </div>
+          <!-- 已登录状态 -->
+          <div id="nav-user" class="dropdown d-none">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="nav-username">用户名</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/profile.html">个人中心</a></li>
+              <li><a class="dropdown-item" href="/downloads.html">我的下载</a></li>
+              <li><a class="dropdown-item" href="/favorites.html">我的收藏</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item admin-link d-none" href="/admin">管理后台</a></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 页面标题 -->
+  <div class="terms-header mt-5">
+    <div class="container">
+      <h1 class="fw-bold">使用条款</h1>
+      <p class="lead">请仔细阅读以下条款，使用我们的服务即表示您同意这些条款。</p>
+      <p class="text-muted">最后更新日期：2023年12月1日</p>
+    </div>
+  </div>
+
+  <!-- 主要内容 -->
+  <div class="container py-5">
+    <div class="row g-5">
+      <!-- 目录 -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="terms-toc">
+          <nav id="terms-nav" class="nav flex-column">
+            <a class="nav-link" href="#introduction">1. 引言</a>
+            <a class="nav-link" href="#account">2. 账户注册与安全</a>
+            <a class="nav-link" href="#services">3. 服务内容</a>
+            <a class="nav-link" href="#intellectual-property">4. 知识产权</a>
+            <a class="nav-link" href="#user-content">5. 用户内容</a>
+            <a class="nav-link" href="#prohibited-activities">6. 禁止行为</a>
+            <a class="nav-link" href="#payment">7. 付款与订阅</a>
+            <a class="nav-link" href="#termination">8. 终止条款</a>
+            <a class="nav-link" href="#disclaimer">9. 免责声明</a>
+            <a class="nav-link" href="#limitation">10. 责任限制</a>
+            <a class="nav-link" href="#indemnification">11. 赔偿</a>
+            <a class="nav-link" href="#governing-law">12. 适用法律</a>
+            <a class="nav-link" href="#changes">13. 条款变更</a>
+            <a class="nav-link" href="#contact">14. 联系我们</a>
+          </nav>
+        </div>
+      </div>
+      
+      <!-- 条款内容 -->
+      <div class="col-lg-9">
+        <div class="terms-content">
+          <div id="introduction" class="terms-section">
+            <h3>1. 引言</h3>
+            <p>欢迎使用PPT在线（以下简称"我们"、"本网站"或"本平台"）提供的服务。本使用条款（以下简称"条款"）构成您与PPT在线之间具有法律约束力的协议，规定了您访问和使用我们网站、服务和应用程序的条件。</p>
+            <p>通过访问或使用我们的服务，您确认您已阅读、理解并同意受本条款的约束。如果您不同意本条款的任何部分，请勿使用我们的服务。</p>
+          </div>
+          
+          <div id="account" class="terms-section">
+            <h3>2. 账户注册与安全</h3>
+            <p>为了使用我们的某些服务，您可能需要创建一个账户。您同意提供准确、完整和最新的信息，并同意及时更新这些信息。</p>
+            <h4>2.1 账户责任</h4>
+            <p>您负责维护您账户的保密性，并对发生在您账户下的所有活动负全部责任。您同意立即通知我们任何未经授权使用您账户的情况或任何其他安全漏洞。</p>
+            <h4>2.2 账户资格</h4>
+            <p>您必须年满18岁或在您所在司法管辖区的法定成年年龄才能创建账户。如果您未满此年龄，您必须获得父母或法定监护人的同意才能使用我们的服务。</p>
+          </div>
+          
+          <div id="services" class="terms-section">
+            <h3>3. 服务内容</h3>
+            <p>PPT在线是一个提供PPT模板下载和PPT制作教程的平台。我们的服务包括但不限于：</p>
+            <ul>
+              <li>提供各类PPT模板供用户下载使用</li>
+              <li>提供PPT制作教程和学习资源</li>
+              <li>提供用户评价和互动功能</li>
+              <li>提供会员订阅服务</li>
+            </ul>
+            <h4>3.1 服务变更</h4>
+            <p>我们保留随时修改、暂停或终止任何服务的权利，恕不另行通知。我们不对任何服务修改、暂停或终止承担责任。</p>
+            <h4>3.2 服务可用性</h4>
+            <p>我们将尽合理努力保持服务的可用性，但不保证服务不会中断或无错误。维护、更新和其他因素可能会导致服务暂时不可用。</p>
+          </div>
+          
+          <div id="intellectual-property" class="terms-section">
+            <h3>4. 知识产权</h3>
+            <p>本网站及其内容，包括但不限于文本、图形、徽标、图标、图像、音频剪辑、数字下载、数据编译和软件，均为PPT在线或其内容提供商的财产，受国内外版权、商标和其他法律保护。</p>
+            <h4>4.1 使用限制</h4>
+            <p>除非本条款明确允许，否则未经我们事先书面许可，您不得以任何方式使用、复制、复制、分发、传输、广播、展示、销售、许可或以其他方式利用本网站的任何内容。</p>
+            <h4>4.2 模板使用授权</h4>
+            <p>我们提供的PPT模板分为个人版和商用版：</p>
+            <ul>
+              <li><strong>个人版</strong>：仅限个人非商业用途使用，不得用于任何商业项目或活动。</li>
+              <li><strong>商用版</strong>：可用于商业项目，但不得转售、分发或作为独立产品提供给第三方。</li>
+            </ul>
+            <p>每个模板的具体使用授权在其下载页面上明确标注。</p>
+          </div>
+          
+          <div id="user-content" class="terms-section">
+            <h3>5. 用户内容</h3>
+            <p>您可能有机会在我们的平台上发布评论、反馈或其他内容（以下简称"用户内容"）。您保留您创建的用户内容的所有权利。</p>
+            <h4>5.1 内容许可</h4>
+            <p>通过提交用户内容，您授予我们全球性、非独占、免版税、可转让、可再许可的权利，以使用、复制、修改、创建衍生作品、分发、公开展示和执行此类用户内容，用于运营、开发和改进我们的服务。</p>
+            <h4>5.2 内容责任</h4>
+            <p>您对您发布的所有用户内容负全部责任，并确认您拥有或已获得发布此类内容所需的所有权利和许可。您同意不会提交侵犯任何第三方权利或违反任何法律的内容。</p>
+            <h4>5.3 内容审核</h4>
+            <p>我们保留审核、编辑或删除任何用户内容的权利，但无义务这样做。我们可能会出于任何原因自行决定删除任何用户内容，恕不另行通知。</p>
+          </div>
+          
+          <div id="prohibited-activities" class="terms-section">
+            <h3>6. 禁止行为</h3>
+            <p>使用我们的服务时，您同意不会：</p>
+            <ul>
+              <li>违反任何适用的法律、法规或这些条款</li>
+              <li>侵犯他人的知识产权、隐私权或其他权利</li>
+              <li>发布虚假、欺诈、误导或欺骗性内容</li>
+              <li>发布诽谤、淫秽、色情、仇恨、暴力、骚扰或歧视性内容</li>
+              <li>使用自动化手段或脚本大量下载内容</li>
+              <li>尝试未经授权访问我们的系统或干扰服务的正常运行</li>
+              <li>转售、分发或共享您的账户访问权限或下载的内容（除非特定模板的授权条款允许）</li>
+              <li>收集或存储其他用户的个人数据</li>
+            </ul>
+          </div>
+          
+          <div id="payment" class="terms-section">
+            <h3>7. 付款与订阅</h3>
+            <p>我们提供免费和付费会员服务。使用付费服务需要支付相应费用。</p>
+            <h4>7.1 付款条款</h4>
+            <p>您同意支付与您选择的付费服务相关的所有费用。所有付款均以人民币计价，并包含适用的税费。</p>
+            <h4>7.2 订阅续订</h4>
+            <p>除非您在当前订阅期结束前至少24小时取消，否则会员订阅将自动续订。自动续订将按照您最初选择的相同时长和价格进行。</p>
+            <h4>7.3 退款政策</h4>
+            <p>除非适用法律要求，否则所有付款均为最终付款，不予退款。如果您认为您有权获得退款，请联系我们的客户支持。</p>
+          </div>
+          
+          <div id="termination" class="terms-section">
+            <h3>8. 终止条款</h3>
+            <p>您可以随时停止使用我们的服务。我们也可以随时终止或暂停您对服务的访问，无需事先通知，原因包括但不限于：</p>
+            <ul>
+              <li>违反这些条款</li>
+              <li>我们认为您的行为对我们、我们的用户或第三方构成风险或可能面临法律责任</li>
+              <li>您长时间未使用您的账户</li>
+              <li>我们需要遵守法律要求</li>
+            </ul>
+            <p>终止后，您访问服务的权利将立即停止。</p>
+          </div>
+          
+          <div id="disclaimer" class="terms-section">
+            <h3>9. 免责声明</h3>
+            <p>我们的服务按"现状"和"可用"基础提供，不提供任何明示或暗示的保证。我们不保证服务将满足您的要求或不间断、及时、安全或无错误。</p>
+            <p>我们不对任何第三方网站或资源的内容、准确性或可用性负责，也不对您通过我们的服务获得的任何建议或信息负责。</p>
+          </div>
+          
+          <div id="limitation" class="terms-section">
+            <h3>10. 责任限制</h3>
+            <p>在法律允许的最大范围内，PPT在线及其管理人员、董事、员工和代理人不对任何间接、偶然、特殊、后果性或惩罚性损害负责，包括但不限于利润损失、数据损失、商誉损失或其他无形损失。</p>
+            <p>在任何情况下，我们对您的总责任不超过您在过去12个月内为我们的服务支付的金额，或如果您没有购买任何服务，则为100元人民币。</p>
+          </div>
+          
+          <div id="indemnification" class="terms-section">
+            <h3>11. 赔偿</h3>
+            <p>您同意赔偿、辩护并使PPT在线及其管理人员、董事、员工和代理人免受因您使用服务、违反这些条款或侵犯任何第三方权利而产生的任何索赔、损害、损失、责任、成本或费用（包括合理的律师费）。</p>
+          </div>
+          
+          <div id="governing-law" class="terms-section">
+            <h3>12. 适用法律</h3>
+            <p>这些条款受中华人民共和国法律管辖，不考虑法律冲突原则。您同意服从中华人民共和国法院的专属管辖权，解决与这些条款相关的任何争议。</p>
+          </div>
+          
+          <div id="changes" class="terms-section">
+            <h3>13. 条款变更</h3>
+            <p>我们保留随时修改这些条款的权利。修改后的条款将在我们的网站上发布，并在发布时立即生效。继续使用我们的服务即表示您接受修改后的条款。</p>
+            <p>我们建议您定期查看这些条款，以了解任何变更。对这些条款的重大变更将通过网站通知或发送电子邮件通知您。</p>
+          </div>
+          
+          <div id="contact" class="terms-section">
+            <h3>14. 联系我们</h3>
+            <p>如果您对这些条款有任何疑问或意见，请通过以下方式联系我们：</p>
+            <ul>
+              <li>电子邮件：legal@ppt-online.com</li>
+              <li>电话：(010) 12345678</li>
+              <li>地址：北京市海淀区中关村大街1号</li>
+            </ul>
+          </div>
+          
+          <div class="last-updated">
+            <p>最后更新日期：2023年12月1日</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>关于我们</h5>
+          <p>PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>快速链接</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white">首页</a></li>
+            <li><a href="/templates.html" class="text-white">模板库</a></li>
+            <li><a href="/tutorials.html" class="text-white">教程中心</a></li>
+            <li><a href="/testimonials.html" class="text-white">用户评价</a></li>
+            <li><a href="/about.html" class="text-white">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>用户中心</h5>
+          <ul class="list-unstyled">
+            <li><a href="/login.html" class="text-white">登录</a></li>
+            <li><a href="/register.html" class="text-white">注册</a></li>
+            <li><a href="/profile.html" class="text-white">个人中心</a></li>
+            <li><a href="/downloads.html" class="text-white">我的下载</a></li>
+            <li><a href="/favorites.html" class="text-white">我的收藏</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5>联系我们</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> 地址：北京市海淀区中关村大街1号</li>
+            <li><i class="bi bi-telephone me-2"></i> 电话：(010) 12345678</li>
+            <li><i class="bi bi-envelope me-2"></i> 邮箱：contact@ppt-online.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-md-0">© 2023 PPT在线. 保留所有权利.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/terms.html" class="text-white me-3">使用条款</a>
+          <a href="/privacy.html" class="text-white">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化导航栏用户状态
+      AuthService.updateNavbar();
+      
+      // 退出登录按钮
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 滚动监听
+      const scrollSpy = () => {
+        const sections = document.querySelectorAll('.terms-section');
+        const navLinks = document.querySelectorAll('.terms-toc .nav-link');
+        
+        let current = '';
+        
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 120;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').substring(1) === current) {
+            link.classList.add('active');
+          }
+        });
+      };
+      
+      window.addEventListener('scroll', scrollSpy);
+      
+      // 初始化滚动监听
+      scrollSpy();
+      
+      // 平滑滚动
+      document.querySelectorAll('.terms-toc .nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          window.scrollTo({
+            top: targetElement.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - PPT在线</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="images/logo.svg" alt="PPT在线" height="40">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/templates.html">模板库</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tutorials.html">教程中心</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/testimonials.html">用户评价</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about.html">关于我们</a>
+          </li>
+        </ul>
+        <div class="d-flex" id="nav-user-section">
+          <!-- 未登录状态 -->
+          <div id="nav-guest" class="d-flex">
+            <a href="/login.html" class="btn btn-outline-primary me-2">登录</a>
+            <a href="/register.html" class="btn btn-primary">注册</a>
+          </div>
+          <!-- 已登录状态 -->
+          <div id="nav-user" class="dropdown d-none">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="nav-username">用户名</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" href="/profile.html">个人中心</a></li>
+              <li><a class="dropdown-item" href="/downloads.html">我的下载</a></li>
+              <li><a class="dropdown-item" href="/favorites.html">我的收藏</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item admin-link d-none" href="/admin">管理后台</a></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 登录检查 -->
+  <div class="modal fade" id="login-check-modal" data-bs-backdrop="static" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">需要登录</h5>
+        </div>
+        <div class="modal-body">
+          <p>您需要登录才能访问个人中心。</p>
+        </div>
+        <div class="modal-footer">
+          <a href="/login.html" class="btn btn-primary">去登录</a>
+          <a href="/" class="btn btn-secondary">返回首页</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 个人中心内容 -->
+  <div id="profile-content" class="d-none">
+    <!-- 个人资料头部 -->
+    <div class="profile-header">
+      <div class="container">
+        <div class="profile-avatar">
+          <i class="bi bi-person"></i>
+        </div>
+        <h2 class="profile-name" id="profile-username">用户名</h2>
+        <p class="profile-email" id="profile-email">user@example.com</p>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="downloads-count">0</div>
+            <div class="profile-stat-label">下载</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="favorites-count">0</div>
+            <div class="profile-stat-label">收藏</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="testimonials-count">0</div>
+            <div class="profile-stat-label">评价</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 个人资料内容 -->
+    <div class="container py-5">
+      <div class="row">
+        <!-- 侧边栏 -->
+        <div class="col-lg-3 mb-4">
+          <div class="list-group">
+            <a href="#profile-info" class="list-group-item list-group-item-action active" data-bs-toggle="list">个人资料</a>
+            <a href="#change-password" class="list-group-item list-group-item-action" data-bs-toggle="list">修改密码</a>
+            <a href="/downloads.html" class="list-group-item list-group-item-action">我的下载</a>
+            <a href="/favorites.html" class="list-group-item list-group-item-action">我的收藏</a>
+            <a href="#my-testimonials" class="list-group-item list-group-item-action" data-bs-toggle="list">我的评价</a>
+          </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="col-lg-9">
+          <div class="tab-content">
+            <!-- 个人资料 -->
+            <div class="tab-pane fade show active" id="profile-info">
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">个人资料</h5>
+                  <button class="btn btn-sm btn-primary" id="edit-profile-btn">
+                    <i class="bi bi-pencil me-1"></i> 编辑资料
+                  </button>
+                </div>
+                <div class="card-body">
+                  <!-- 提示消息 -->
+                  <div class="alert alert-success d-none" id="profile-success"></div>
+                  <div class="alert alert-danger d-none" id="profile-error"></div>
+                  
+                  <!-- 查看模式 -->
+                  <div id="profile-view-mode">
+                    <div class="row mb-3">
+                      <div class="col-md-3 fw-bold">用户名</div>
+                      <div class="col-md-9" id="view-username"></div>
+                    </div>
+                    <div class="row mb-3">
+                      <div class="col-md-3 fw-bold">邮箱地址</div>
+                      <div class="col-md-9" id="view-email"></div>
+                    </div>
+                    <div class="row mb-3">
+                      <div class="col-md-3 fw-bold">注册时间</div>
+                      <div class="col-md-9" id="view-created-at"></div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 fw-bold">账户类型</div>
+                      <div class="col-md-9" id="view-role"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- 编辑模式 -->
+                  <form id="profile-edit-form" class="d-none">
+                    <div class="mb-3">
+                      <label for="edit-username" class="form-label">用户名</label>
+                      <input type="text" class="form-control" id="edit-username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                      <label for="edit-email" class="form-label">邮箱地址</label>
+                      <input type="email" class="form-control" id="edit-email" name="email" required>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <button type="submit" class="btn btn-primary">
+                        <span class="spinner-border spinner-border-sm d-none me-2" id="profile-spinner"></span>
+                        保存更改
+                      </button>
+                      <button type="button" class="btn btn-secondary" id="cancel-edit-btn">取消</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 修改密码 -->
+            <div class="tab-pane fade" id="change-password">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">修改密码</h5>
+                </div>
+                <div class="card-body">
+                  <!-- 提示消息 -->
+                  <div class="alert alert-success d-none" id="password-success"></div>
+                  <div class="alert alert-danger d-none" id="password-error"></div>
+                  
+                  <form id="change-password-form">
+                    <div class="mb-3">
+                      <label for="current-password" class="form-label">当前密码</label>
+                      <input type="password" class="form-control" id="current-password" name="current-password" required>
+                    </div>
+                    <div class="mb-3">
+                      <label for="new-password" class="form-label">新密码</label>
+                      <input type="password" class="form-control" id="new-password" name="new-password" required>
+                      <div class="form-text">密码长度至少为8个字符，包含字母和数字</div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="confirm-new-password" class="form-label">确认新密码</label>
+                      <input type="password" class="form-control" id="confirm-new-password" name="confirm-new-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      <span class="spinner-border spinner-border-sm d-none me-2" id="password-spinner"></span>
+                      更新密码
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 我的评价 -->
+            <div class="tab-pane fade" id="my-testimonials">
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">我的评价</h5>
+                  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#add-testimonial-modal">
+                    <i class="bi bi-plus-lg me-1"></i> 添加评价
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div id="user-testimonials">
+                    <div class="text-center py-5">
+                      <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">加载中...</span>
+                      </div>
+                      <p class="mt-3">正在加载评价...</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加评价模态框 -->
+  <div class="modal fade" id="add-testimonial-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">添加评价</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 提示消息 -->
+          <div class="alert alert-danger d-none" id="testimonial-error"></div>
+          
+          <form id="add-testimonial-form">
+            <div class="mb-3">
+              <label class="form-label">评分</label>
+              <div class="rating-input">
+                <div class="d-flex">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="rating" id="rating-1" value="1" required>
+                    <label class="form-check-label" for="rating-1">1</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="rating" id="rating-2" value="2">
+                    <label class="form-check-label" for="rating-2">2</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="rating" id="rating-3" value="3">
+                    <label class="form-check-label" for="rating-3">3</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="rating" id="rating-4" value="4">
+                    <label class="form-check-label" for="rating-4">4</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="rating" id="rating-5" value="5">
+                    <label class="form-check-label" for="rating-5">5</label>
+                  </div>
+                </div>
+                <div class="rating-stars mt-2">
+                  <i class="bi bi-star text-muted" data-rating="1"></i>
+                  <i class="bi bi-star text-muted" data-rating="2"></i>
+                  <i class="bi bi-star text-muted" data-rating="3"></i>
+                  <i class="bi bi-star text-muted" data-rating="4"></i>
+                  <i class="bi bi-star text-muted" data-rating="5"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="testimonial-content" class="form-label">评价内容</label>
+              <textarea class="form-control" id="testimonial-content" name="content" rows="4" required></textarea>
+              <div class="form-text">请分享您对我们平台的真实体验和建议</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="submit-testimonial-btn">
+            <span class="spinner-border spinner-border-sm d-none me-2" id="testimonial-spinner"></span>
+            提交评价
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑评价模态框 -->
+  <div class="modal fade" id="edit-testimonial-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">编辑评价</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 提示消息 -->
+          <div class="alert alert-danger d-none" id="edit-testimonial-error"></div>
+          
+          <form id="edit-testimonial-form">
+            <input type="hidden" id="edit-testimonial-id">
+            <div class="mb-3">
+              <label class="form-label">评分</label>
+              <div class="rating-input">
+                <div class="d-flex">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="edit-rating" id="edit-rating-1" value="1" required>
+                    <label class="form-check-label" for="edit-rating-1">1</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="edit-rating" id="edit-rating-2" value="2">
+                    <label class="form-check-label" for="edit-rating-2">2</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="edit-rating" id="edit-rating-3" value="3">
+                    <label class="form-check-label" for="edit-rating-3">3</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="edit-rating" id="edit-rating-4" value="4">
+                    <label class="form-check-label" for="edit-rating-4">4</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="edit-rating" id="edit-rating-5" value="5">
+                    <label class="form-check-label" for="edit-rating-5">5</label>
+                  </div>
+                </div>
+                <div class="rating-stars mt-2">
+                  <i class="bi bi-star text-muted" data-rating="1"></i>
+                  <i class="bi bi-star text-muted" data-rating="2"></i>
+                  <i class="bi bi-star text-muted" data-rating="3"></i>
+                  <i class="bi bi-star text-muted" data-rating="4"></i>
+                  <i class="bi bi-star text-muted" data-rating="5"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="edit-testimonial-content" class="form-label">评价内容</label>
+              <textarea class="form-control" id="edit-testimonial-content" name="content" rows="4" required></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="update-testimonial-btn">
+            <span class="spinner-border spinner-border-sm d-none me-2" id="edit-testimonial-spinner"></span>
+            更新评价
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除评价确认模态框 -->
+  <div class="modal fade" id="delete-testimonial-modal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">确认删除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>确定要删除这条评价吗？此操作无法撤销。</p>
+          <input type="hidden" id="delete-testimonial-id">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-testimonial-btn">
+            <span class="spinner-border spinner-border-sm d-none me-2" id="delete-testimonial-spinner"></span>
+            删除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>关于我们</h5>
+          <p>PPT在线是一个专业的PPT模板下载与教程平台，致力于为用户提供高质量的PPT模板和专业的PPT制作教程。</p>
+          <div class="social-links">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>快速链接</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="text-white">首页</a></li>
+            <li><a href="/templates.html" class="text-white">模板库</a></li>
+            <li><a href="/tutorials.html" class="text-white">教程中心</a></li>
+            <li><a href="/testimonials.html" class="text-white">用户评价</a></li>
+            <li><a href="/about.html" class="text-white">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>用户中心</h5>
+          <ul class="list-unstyled">
+            <li><a href="/login.html" class="text-white">登录</a></li>
+            <li><a href="/register.html" class="text-white">注册</a></li>
+            <li><a href="/profile.html" class="text-white">个人中心</a></li>
+            <li><a href="/downloads.html" class="text-white">我的下载</a></li>
+            <li><a href="/favorites.html" class="text-white">我的收藏</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <h5>联系我们</h5>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt me-2"></i> 地址：北京市海淀区中关村大街1号</li>
+            <li><i class="bi bi-telephone me-2"></i> 电话：(010) 12345678</li>
+            <li><i class="bi bi-envelope me-2"></i> 邮箱：contact@ppt-online.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-md-0">© 2023 PPT在线. 保留所有权利.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/terms.html" class="text-white me-3">使用条款</a>
+          <a href="/privacy.html" class="text-white">隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录
+      if (!AuthService.isLoggedIn()) {
+        // 显示登录检查模态框
+        const loginCheckModal = new bootstrap.Modal(document.getElementById('login-check-modal'));
+        loginCheckModal.show();
+      } else {
+        // 显示个人中心内容
+        document.getElementById('profile-content').classList.remove('d-none');
+        
+        // 初始化导航栏用户状态
+        AuthService.updateNavbar();
+        
+        // 加载用户信息
+        loadUserProfile();
+        
+        // 加载用户评价
+        loadUserTestimonials();
+      }
+      
+      // 退出登录按钮
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 编辑个人资料按钮
+      document.getElementById('edit-profile-btn').addEventListener('click', () => {
+        // 切换到编辑模式
+        document.getElementById('profile-view-mode').classList.add('d-none');
+        document.getElementById('profile-edit-form').classList.remove('d-none');
+        
+        // 填充表单数据
+        const user = AuthService.getCurrentUser();
+        document.getElementById('edit-username').value = user.username;
+        document.getElementById('edit-email').value = user.email;
+      });
+      
+      // 取消编辑按钮
+      document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+        // 切换回查看模式
+        document.getElementById('profile-edit-form').classList.add('d-none');
+        document.getElementById('profile-view-mode').classList.remove('d-none');
+        
+        // 隐藏提示消息
+        document.getElementById('profile-success').classList.add('d-none');
+        document.getElementById('profile-error').classList.add('d-none');
+      });
+      
+      // 提交个人资料表单
+      document.getElementById('profile-edit-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const username = document.getElementById('edit-username').value.trim();
+        const email = document.getElementById('edit-email').value.trim();
+        const successElement = document.getElementById('profile-success');
+        const errorElement = document.getElementById('profile-error');
+        const submitButton = document.querySelector('#profile-edit-form button[type="submit"]');
+        const spinner = document.getElementById('profile-spinner');
+        
+        // 显示加载状态
+        submitButton.disabled = true;
+        spinner.classList.remove('d-none');
+        successElement.classList.add('d-none');
+        errorElement.classList.add('d-none');
+        
+        try {
+          // 获取当前用户ID
+          const currentUser = AuthService.getCurrentUser();
+          
+          // 调用更新用户API
+          const userData = {
+            username,
+            email
+          };
+          
+          await API.User.updateUser(currentUser.id, userData);
+          
+          // 更新本地存储的用户信息
+          currentUser.username = username;
+          currentUser.email = email;
+          AuthService.setCurrentUser(currentUser);
+          
+          // 更新导航栏用户名
+          AuthService.updateNavbar();
+          
+          // 更新个人资料显示
+          document.getElementById('profile-username').textContent = username;
+          document.getElementById('profile-email').textContent = email;
+          document.getElementById('view-username').textContent = username;
+          document.getElementById('view-email').textContent = email;
+          
+          // 显示成功消息
+          successElement.textContent = '个人资料已成功更新';
+          successElement.classList.remove('d-none');
+          
+          // 切换回查看模式
+          document.getElementById('profile-edit-form').classList.add('d-none');
+          document.getElementById('profile-view-mode').classList.remove('d-none');
+        } catch (error) {
+          // 显示错误信息
+          errorElement.textContent = error.message || '更新个人资料失败，请稍后重试';
+          errorElement.classList.remove('d-none');
+        } finally {
+          // 恢复按钮状态
+          submitButton.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+      
+      // 修改密码表单提交
+      document.getElementById('change-password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const currentPassword = document.getElementById('current-password').value;
+        const newPassword = document.getElementById('new-password').value;
+        const confirmNewPassword = document.getElementById('confirm-new-password').value;
+        const successElement = document.getElementById('password-success');
+        const errorElement = document.getElementById('password-error');
+        const submitButton = document.querySelector('#change-password-form button[type="submit"]');
+        const spinner = document.getElementById('password-spinner');
+        
+        // 表单验证
+        if (newPassword !== confirmNewPassword) {
+          errorElement.textContent = '两次输入的新密码不一致';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (newPassword.length < 8) {
+          errorElement.textContent = '密码长度至少为8个字符';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (!/[a-zA-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+          errorElement.textContent = '密码必须包含字母和数字';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        // 显示加载状态
+        submitButton.disabled = true;
+        spinner.classList.remove('d-none');
+        successElement.classList.add('d-none');
+        errorElement.classList.add('d-none');
+        
+        try {
+          // 调用修改密码API
+          const passwordData = {
+            currentPassword,
+            newPassword
+          };
+          
+          await API.Auth.changePassword(passwordData);
+          
+          // 显示成功消息
+          successElement.textContent = '密码已成功更新';
+          successElement.classList.remove('d-none');
+          
+          // 重置表单
+          document.getElementById('change-password-form').reset();
+        } catch (error) {
+          // 显示错误信息
+          errorElement.textContent = error.message || '修改密码失败，请稍后重试';
+          errorElement.classList.remove('d-none');
+        } finally {
+          // 恢复按钮状态
+          submitButton.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+      
+      // 评分星星交互
+      document.querySelectorAll('.rating-stars i').forEach(star => {
+        star.addEventListener('click', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          const modalId = this.closest('.modal').id;
+          const radioPrefix = modalId === 'edit-testimonial-modal' ? 'edit-rating-' : 'rating-';
+          
+          // 选中对应的单选按钮
+          document.getElementById(radioPrefix + rating).checked = true;
+          
+          // 更新星星显示
+          updateStars(this.parentElement, rating);
+        });
+        
+        star.addEventListener('mouseenter', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          const stars = this.parentElement.querySelectorAll('i');
+          
+          stars.forEach(s => {
+            const starRating = parseInt(s.getAttribute('data-rating'));
+            if (starRating <= rating) {
+              s.classList.remove('bi-star');
+              s.classList.add('bi-star-fill');
+              s.classList.remove('text-muted');
+              s.classList.add('text-warning');
+            } else {
+              s.classList.add('bi-star');
+              s.classList.remove('bi-star-fill');
+              s.classList.add('text-muted');
+              s.classList.remove('text-warning');
+            }
+          });
+        });
+        
+        star.parentElement.addEventListener('mouseleave', function() {
+          const modalId = this.closest('.modal')?.id;
+          const radioPrefix = modalId === 'edit-testimonial-modal' ? 'edit-rating-' : 'rating-';
+          let selectedRating = 0;
+          
+          // 查找选中的评分
+          for (let i = 1; i <= 5; i++) {
+            const radio = document.getElementById(radioPrefix + i);
+            if (radio && radio.checked) {
+              selectedRating = i;
+              break;
+            }
+          }
+          
+          // 更新星星显示
+          updateStars(this, selectedRating);
+        });
+      });
+      
+      // 提交评价按钮
+      document.getElementById('submit-testimonial-btn').addEventListener('click', async () => {
+        const rating = document.querySelector('input[name="rating"]:checked')?.value;
+        const content = document.getElementById('testimonial-content').value.trim();
+        const errorElement = document.getElementById('testimonial-error');
+        const submitButton = document.getElementById('submit-testimonial-btn');
+        const spinner = document.getElementById('testimonial-spinner');
+        
+        // 表单验证
+        if (!rating) {
+          errorElement.textContent = '请选择评分';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (!content) {
+          errorElement.textContent = '请输入评价内容';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        // 显示加载状态
+        submitButton.disabled = true;
+        spinner.classList.remove('d-none');
+        errorElement.classList.add('d-none');
+        
+        try {
+          // 调用创建评价API
+          const testimonialData = {
+            rating: parseInt(rating),
+            content
+          };
+          
+          await API.Testimonial.createTestimonial(testimonialData);
+          
+          // 关闭模态框
+          const modal = bootstrap.Modal.getInstance(document.getElementById('add-testimonial-modal'));
+          modal.hide();
+          
+          // 重置表单
+          document.getElementById('add-testimonial-form').reset();
+          updateStars(document.querySelector('#add-testimonial-modal .rating-stars'), 0);
+          
+          // 重新加载用户评价
+          loadUserTestimonials();
+        } catch (error) {
+          // 显示错误信息
+          errorElement.textContent = error.message || '提交评价失败，请稍后重试';
+          errorElement.classList.remove('d-none');
+        } finally {
+          // 恢复按钮状态
+          submitButton.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+      
+      // 更新评价按钮
+      document.getElementById('update-testimonial-btn').addEventListener('click', async () => {
+        const testimonialId = document.getElementById('edit-testimonial-id').value;
+        const rating = document.querySelector('input[name="edit-rating"]:checked')?.value;
+        const content = document.getElementById('edit-testimonial-content').value.trim();
+        const errorElement = document.getElementById('edit-testimonial-error');
+        const submitButton = document.getElementById('update-testimonial-btn');
+        const spinner = document.getElementById('edit-testimonial-spinner');
+        
+        // 表单验证
+        if (!rating) {
+          errorElement.textContent = '请选择评分';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        if (!content) {
+          errorElement.textContent = '请输入评价内容';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        // 显示加载状态
+        submitButton.disabled = true;
+        spinner.classList.remove('d-none');
+        errorElement.classList.add('d-none');
+        
+        try {
+          // 调用更新评价API
+          const testimonialData = {
+            rating: parseInt(rating),
+            content
+          };
+          
+          await API.Testimonial.updateTestimonial(testimonialId, testimonialData);
+          
+          // 关闭模态框
+          const modal = bootstrap.Modal.getInstance(document.getElementById('edit-testimonial-modal'));
+          modal.hide();
+          
+          // 重新加载用户评价
+          loadUserTestimonials();
+        } catch (error) {
+          // 显示错误信息
+          errorElement.textContent = error.message || '更新评价失败，请稍后重试';
+          errorElement.classList.remove('d-none');
+        } finally {
+          // 恢复按钮状态
+          submitButton.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+      
+      // 确认删除评价按钮
+      document.getElementById('confirm-delete-testimonial-btn').addEventListener('click', async () => {
+        const testimonialId = document.getElementById('delete-testimonial-id').value;
+        const submitButton = document.getElementById('confirm-delete-testimonial-btn');
+        const spinner = document.getElementById('delete-testimonial-spinner');
+        
+        // 显示加载状态
+        submitButton.disabled = true;
+        spinner.classList.remove('d-none');
+        
+        try {
+          // 调用删除评价API
+          await API.Testimonial.deleteTestimonial(testimonialId);
+          
+          // 关闭模态框
+          const modal = bootstrap.Modal.getInstance(document.getElementById('delete-testimonial-modal'));
+          modal.hide();
+          
+          // 重新加载用户评价
+          loadUserTestimonials();
+        } catch (error) {
+          console.error('删除评价失败:', error);
+          alert('删除评价失败，请稍后重试');
+        } finally {
+          // 恢复按钮状态
+          submitButton.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+    });
+    
+    // 加载用户个人资料
+    async function loadUserProfile() {
+      try {
+        // 获取当前用户信息
+        const currentUser = AuthService.getCurrentUser();
+        if (!currentUser) return;
+        
+        // 获取用户详细信息
+        const user = await API.User.getUser(currentUser.id);
+        
+        // 更新个人资料显示
+        document.getElementById('profile-username').textContent = user.username;
+        document.getElementById('profile-email').textContent = user.email;
+        document.getElementById('view-username').textContent = user.username;
+        document.getElementById('view-email').textContent = user.email;
+        document.getElementById('view-created-at').textContent = formatDate(user.created_at);
+        document.getElementById('view-role').textContent = user.role === 'admin' ? '管理员' : '普通用户';
+        
+        // 更新统计数据
+        document.getElementById('downloads-count').textContent = user.downloads_count || 0;
+        document.getElementById('favorites-count').textContent = user.favorites_count || 0;
+        document.getElementById('testimonials-count').textContent = user.testimonials_count || 0;
+      } catch (error) {
+        console.error('加载用户资料失败:', error);
+      }
+    }
+    
+    // 加载用户评价
+    async function loadUserTestimonials() {
+      try {
+        const response = await API.Testimonial.getUserTestimonials();
+        const testimonials = response.testimonials;
+        
+        const testimonialsContainer = document.getElementById('user-testimonials');
+        
+        if (testimonials.length === 0) {
+          testimonialsContainer.innerHTML = `
+            <div class="text-center py-4">
+              <i class="bi bi-chat-square-text fs-1 text-muted"></i>
+              <p class="mt-3">您还没有提交任何评价</p>
+              <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#add-testimonial-modal">
+                <i class="bi bi-plus-lg me-1"></i> 添加评价
+              </button>
+            </div>
+          `;
+          return;
+        }
+        
+        testimonialsContainer.innerHTML = testimonials.map(testimonial => `
+          <div class="card mb-3 testimonial-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <div class="testimonial-rating mb-2">
+                    ${Array(5).fill(0).map((_, i) => 
+                      i < testimonial.rating ? 
+                        '<i class="bi bi-star-fill text-warning"></i>' : 
+                        '<i class="bi bi-star text-muted"></i>'
+                    ).join('')}
+                  </div>
+                  <div class="text-muted small">
+                    <span class="me-3"><i class="bi bi-calendar me-1"></i> ${formatDate(testimonial.created_at)}</span>
+                    <span><i class="bi bi-tag me-1"></i> 状态: ${getStatusBadge(testimonial.status)}</span>
+                  </div>
+                </div>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                    <i class="bi bi-three-dots"></i>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item edit-testimonial-btn" href="#" data-id="${testimonial.id}">编辑</a></li>
+                    <li><a class="dropdown-item delete-testimonial-btn text-danger" href="#" data-id="${testimonial.id}">删除</a></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="card-text">${testimonial.content}</p>
+            </div>
+          </div>
+        `).join('');
+        
+        // 添加编辑评价事件监听
+        document.querySelectorAll('.edit-testimonial-btn').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const testimonialId = btn.getAttribute('data-id');
+            
+            try {
+              // 获取评价详情
+              const testimonial = await API.Testimonial.getTestimonial(testimonialId);
+              
+              // 填充编辑表单
+              document.getElementById('edit-testimonial-id').value = testimonial.id;
+              document.getElementById('edit-testimonial-content').value = testimonial.content;
+              document.getElementById('edit-rating-' + testimonial.rating).checked = true;
+              updateStars(document.querySelector('#edit-testimonial-modal .rating-stars'), testimonial.rating);
+              
+              // 显示编辑模态框
+              const modal = new bootstrap.Modal(document.getElementById('edit-testimonial-modal'));
+              modal.show();
+            } catch (error) {
+              console.error('获取评价详情失败:', error);
+              alert('获取评价详情失败，请稍后重试');
+            }
+          });
+        });
+        
+        // 添加删除评价事件监听
+        document.querySelectorAll('.delete-testimonial-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const testimonialId = btn.getAttribute('data-id');
+            
+            // 设置要删除的评价ID
+            document.getElementById('delete-testimonial-id').value = testimonialId;
+            
+            // 显示删除确认模态框
+            const modal = new bootstrap.Modal(document.getElementById('delete-testimonial-modal'));
+            modal.show();
+          });
+        });
+      } catch (error) {
+        console.error('加载用户评价失败:', error);
+        document.getElementById('user-testimonials').innerHTML = `
+          <div class="text-center py-4">
+            <p class="text-danger">加载评价失败，请稍后重试</p>
+          </div>
+        `;
+      }
+    }
+    
+    // 更新星星显示
+    function updateStars(starsContainer, rating) {
+      const stars = starsContainer.querySelectorAll('i');
+      
+      stars.forEach(star => {
+        const starRating = parseInt(star.getAttribute('data-rating'));
+        if (starRating <= rating) {
+          star.classList.remove('bi-star');
+          star.classList.add('bi-star-fill');
+          star.classList.remove('text-muted');
+          star.classList.add('text-warning');
+        } else {
+          star.classList.add('bi-star');
+          star.classList.remove('bi-star-fill');
+          star.classList.add('text-muted');
+          star.classList.remove('text-warning');
+        }
+      });
+    }
+    
+    // 获取状态标签
+    function getStatusBadge(status) {
+      switch (status) {
+        case 'approved':
+          return '<span class="badge bg-success">已批准</span>';
+        case 'pending':
+          return '<span class="badge bg-warning text-dark">待审核</span>';
+        case 'rejected':
+          return '<span class="badge bg-danger">已拒绝</span>';
+        default:
+          return '<span class="badge bg-secondary">未知</span>';
+      }
+    }
+    
+    // 格式化日期
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString();
+    }
+  </script>
+</body>
+</html>

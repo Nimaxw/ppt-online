@@ -1,0 +1,423 @@
+/* 管理后台样式 */
+
+/* 侧边栏样式 */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100; /* 位于内容之后 */
+  padding: 48px 0 0; /* 顶部高度 */
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    top: 5rem;
+  }
+}
+
+.sidebar-sticky {
+  position: relative;
+  top: 0;
+  height: calc(100vh - 48px);
+  padding-top: .5rem;
+  overflow-x: hidden;
+  overflow-y: auto; /* 如果视口高度小于内容，则可滚动 */
+}
+
+.sidebar .nav-link {
+  font-weight: 500;
+  color: #333;
+}
+
+.sidebar .nav-link .bi {
+  margin-right: 4px;
+  color: #727272;
+}
+
+.sidebar .nav-link.active {
+  color: #2470dc;
+}
+
+.sidebar .nav-link:hover .bi,
+.sidebar .nav-link.active .bi {
+  color: inherit;
+}
+
+/* 主内容区域 */
+.main-content {
+  margin-top: 56px; /* 导航栏高度 */
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    margin-left: 240px; /* 侧边栏宽度 */
+  }
+}
+
+/* 卡片样式 */
+.card-dashboard {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dashboard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* 表格样式 */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  border-top: none;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* 表单样式 */
+.form-label {
+  font-weight: 500;
+}
+
+.required-field::after {
+  content: '*';
+  color: #dc3545;
+  margin-left: 4px;
+}
+
+/* 按钮样式 */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon .bi {
+  margin-right: 5px;
+}
+
+/* 模态框样式 */
+.modal-header {
+  border-bottom: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+}
+
+.modal-footer {
+  border-top: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+}
+
+/* 评分星星样式 */
+.rating {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rating .bi {
+  font-size: 1rem;
+  margin-right: 2px;
+}
+
+.rating .bi-star-fill {
+  color: #ffc107;
+}
+
+.rating .bi-star {
+  color: #e2e2e2;
+}
+
+/* 图片预览样式 */
+.img-preview {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 5px;
+  background-color: #fff;
+}
+
+.thumbnail-preview {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+/* 文件上传样式 */
+.file-upload-container {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.file-upload-container input[type=file] {
+  position: absolute;
+  font-size: 100px;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-preview {
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  margin-top: 10px;
+  word-break: break-all;
+}
+
+/* 状态标签样式 */
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 50rem;
+}
+
+/* 分页样式 */
+.pagination {
+  margin-bottom: 0;
+}
+
+.page-link {
+  color: #0d6efd;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+}
+
+.page-item.active .page-link {
+  z-index: 3;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.page-link:hover {
+  z-index: 2;
+  color: #0a58ca;
+  background-color: #e9ecef;
+  border-color: #dee2e6;
+}
+
+/* 加载中动画 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* 空状态样式 */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* 富文本编辑器样式 */
+.ck-editor__editable {
+  min-height: 200px;
+}
+
+/* 提示框样式 */
+.toast-container {
+  z-index: 1090;
+}
+
+/* 控制面板卡片样式 */
+.dashboard-card {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card .card-body {
+  padding: 1.5rem;
+}
+
+.dashboard-card .card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-card .card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 0;
+}
+
+.dashboard-card .card-icon {
+  font-size: 2.5rem;
+  opacity: 0.8;
+}
+
+.dashboard-card.bg-primary {
+  background: linear-gradient(45deg, #4e73df, #6f86d6);
+}
+
+.dashboard-card.bg-success {
+  background: linear-gradient(45deg, #1cc88a, #36b9cc);
+}
+
+.dashboard-card.bg-info {
+  background: linear-gradient(45deg, #36b9cc, #4e73df);
+}
+
+.dashboard-card.bg-warning {
+  background: linear-gradient(45deg, #f6c23e, #f8d486);
+}
+
+.dashboard-card .text-white .card-title,
+.dashboard-card .text-white .card-value,
+.dashboard-card .text-white .card-icon {
+  color: white !important;
+}
+
+/* 最近活动列表样式 */
+.recent-activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-activity-item {
+  padding: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.recent-activity-item:last-child {
+  border-bottom: none;
+}
+
+.recent-activity-item .activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+}
+
+.recent-activity-item .activity-content {
+  flex: 1;
+}
+
+.recent-activity-item .activity-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.recent-activity-item .activity-time {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+/* 待处理事项样式 */
+.pending-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pending-item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+}
+
+.pending-item:last-child {
+  border-bottom: none;
+}
+
+.pending-item .item-icon {
+  margin-right: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.pending-item .item-content {
+  flex: 1;
+}
+
+.pending-item .item-title {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.pending-item .item-meta {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.pending-item .item-actions {
+  margin-left: 0.5rem;
+}
+
+/* 登录检查模态框样式 */
+#login-check-modal .modal-body {
+  text-align: center;
+  padding: 2rem;
+}
+
+#login-check-modal .login-icon {
+  font-size: 3rem;
+  color: #dc3545;
+  margin-bottom: 1rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 767.98px) {
+  .dashboard-card .card-value {
+    font-size: 1.5rem;
+  }
+  
+  .dashboard-card .card-icon {
+    font-size: 2rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}

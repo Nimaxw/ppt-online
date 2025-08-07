@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教程管理 - PPT在线管理后台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin">PPT在线管理后台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/admin">控制面板</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/templates.html">模板管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/tutorials.html">教程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/users.html">用户管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/testimonials.html">评价管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/subscriptions.html">订阅管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/statistics.html">数据统计</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/" target="_blank">查看网站</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="admin-username">管理员</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid mt-4">
+    <!-- 内容区 -->
+    <main class="px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2">教程管理</h1>
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-btn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#category-modal">
+                <i class="bi bi-folder-plus"></i> 管理分类
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#tutorial-modal">
+              <i class="bi bi-plus-circle"></i> 添加教程
+            </button>
+          </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-2">
+            <select class="form-select" id="category-filter">
+              <option value="">所有分类</option>
+              <!-- 分类选项将通过JavaScript动态添加 -->
+            </select>
+          </div>
+          <div class="col-md-3 mb-2">
+            <select class="form-select" id="featured-filter">
+              <option value="">全部教程</option>
+              <option value="true">精选教程</option>
+              <option value="false">普通教程</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-2">
+            <div class="input-group">
+              <input type="text" class="form-control" id="search-input" placeholder="搜索教程标题或内容...">
+              <button class="btn btn-outline-secondary" type="button" id="search-btn">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 教程列表 -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>缩略图</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>阅读次数</th>
+                <th>精选</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tutorials-list">
+              <tr>
+                <td colspan="8" class="text-center">加载中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <nav aria-label="教程分页" class="mt-4">
+          <ul class="pagination justify-content-center" id="pagination">
+            <!-- 分页将通过JavaScript动态添加 -->
+          </ul>
+        </nav>
+      </main>
+  </div>
+
+  <!-- 分类管理模态框 -->
+  <div class="modal fade" id="category-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">教程分类管理</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-8">
+              <input type="text" class="form-control" id="new-category-name" placeholder="新分类名称">
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-success w-100" id="add-category-btn">添加分类</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>名称</th>
+                  <th>教程数量</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="categories-list">
+                <tr>
+                  <td colspan="4" class="text-center">加载中...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑分类模态框 -->
+  <div class="modal fade" id="edit-category-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">编辑分类</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-category-form">
+            <input type="hidden" id="edit-category-id">
+            <div class="mb-3">
+              <label for="edit-category-name" class="form-label">分类名称</label>
+              <input type="text" class="form-control" id="edit-category-name" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-success" id="save-category-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加/编辑教程模态框 -->
+  <div class="modal fade" id="tutorial-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tutorial-modal-title">添加教程</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="tutorial-form">
+            <input type="hidden" id="edit-tutorial-id">
+            <div class="row mb-3">
+              <div class="col-md-8">
+                <label for="tutorial-title" class="form-label">教程标题</label>
+                <input type="text" class="form-control" id="tutorial-title" required>
+              </div>
+              <div class="col-md-4">
+                <label for="tutorial-category" class="form-label">分类</label>
+                <select class="form-select" id="tutorial-category" required>
+                  <option value="">选择分类</option>
+                  <!-- 分类选项将通过JavaScript动态添加 -->
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="tutorial-content" class="form-label">教程内容</label>
+              <textarea class="form-control" id="tutorial-content" rows="10" required></textarea>
+              <div class="form-text">支持Markdown格式</div>
+            </div>
+            <div class="mb-3">
+              <label for="tutorial-image" class="form-label">教程图片</label>
+              <input type="file" class="form-control" id="tutorial-image" accept="image/*">
+              <div id="tutorial-image-info" class="form-text d-none">当前图片: <span></span></div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="tutorial-featured">
+                  <label class="form-check-label" for="tutorial-featured">设为精选教程</label>
+                </div>
+              </div>
+            </div>
+            <div class="alert alert-danger d-none" id="tutorial-error"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-success" id="save-tutorial-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查看教程模态框 -->
+  <div class="modal fade" id="view-tutorial-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">教程详情</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-4 text-center mb-3">
+              <img id="view-image" src="" alt="教程图片" class="img-fluid mb-3">
+              <p><strong>分类:</strong> <span id="view-category"></span></p>
+              <p><strong>阅读次数:</strong> <span id="view-views"></span></p>
+              <p><strong>创建时间:</strong> <span id="view-created"></span></p>
+              <p><strong>精选:</strong> <span id="view-featured"></span></p>
+            </div>
+            <div class="col-md-8">
+              <h4 id="view-title"></h4>
+              <div id="view-content" class="mt-3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+          <button type="button" class="btn btn-success" id="edit-tutorial-btn">编辑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认模态框 -->
+  <div class="modal fade" id="delete-confirm-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">确认删除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>您确定要删除 <strong id="delete-item-name"></strong> 吗？此操作不可撤销。</p>
+          <input type="hidden" id="delete-item-id">
+          <input type="hidden" id="delete-item-type">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-btn">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // 全局变量
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchQuery = '';
+    let categoryFilter = '';
+    let featuredFilter = '';
+    const limit = 10;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录且是管理员
+      if (!AuthService.isLoggedIn() || !AuthService.isAdmin()) {
+        window.location.href = '/admin';
+        return;
+      }
+      
+      // 显示用户名
+      const user = AuthService.getUser();
+      document.getElementById('admin-username').textContent = user.username;
+      
+      // 加载教程分类
+      loadCategories();
+      
+      // 加载教程列表
+      loadTutorials();
+      
+      // 退出登录
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 刷新按钮
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadTutorials();
+      });
+      
+      // 搜索按钮
+      document.getElementById('search-btn').addEventListener('click', () => {
+        searchQuery = document.getElementById('search-input').value.trim();
+        currentPage = 1;
+        loadTutorials();
+      });
+      
+      // 搜索输入框回车事件
+      document.getElementById('search-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchQuery = e.target.value.trim();
+          currentPage = 1;
+          loadTutorials();
+        }
+      });
+      
+      // 分类筛选
+      document.getElementById('category-filter').addEventListener('change', (e) => {
+        categoryFilter = e.target.value;
+        currentPage = 1;
+        loadTutorials();
+      });
+      
+      // 精选筛选
+      document.getElementById('featured-filter').addEventListener('change', (e) => {
+        featuredFilter = e.target.value;
+        currentPage = 1;
+        loadTutorials();
+      });
+      
+      // 添加分类按钮
+      document.getElementById('add-category-btn').addEventListener('click', addCategory);
+      
+      // 保存分类按钮
+      document.getElementById('save-category-btn').addEventListener('click', saveCategory);
+      
+      // 保存教程按钮
+      document.getElementById('save-tutorial-btn').addEventListener('click', saveTutorial);
+      
+      // 确认删除按钮
+      document.getElementById('confirm-delete-btn').addEventListener('click', confirmDelete);
+      
+      // 编辑教程按钮
+      document.getElementById('edit-tutorial-btn').addEventListener('click', () => {
+        const tutorialId = document.getElementById('view-tutorial-modal').getAttribute('data-tutorial-id');
+        prepareEditTutorial(tutorialId);
+        bootstrap.Modal.getInstance(document.getElementById('view-tutorial-modal')).hide();
+      });
+      
+      // 教程模态框显示事件
+      document.getElementById('tutorial-modal').addEventListener('show.bs.modal', (e) => {
+        // 如果是添加教程，重置表单
+        if (!document.getElementById('edit-tutorial-id').value) {
+          document.getElementById('tutorial-form').reset();
+          document.getElementById('tutorial-image-info').classList.add('d-none');
+          document.getElementById('tutorial-modal-title').textContent = '添加教程';
+        }
+      });
+    });
+    
+    // 加载教程分类
+    async function loadCategories() {
+      try {
+        const token = AuthService.getToken();
+        const response = await API.Tutorial.getAllCategories();
+        const categories = response.categories || [];
+        
+        // 更新分类筛选下拉框
+        const categoryFilter = document.getElementById('category-filter');
+        categoryFilter.innerHTML = '<option value="">所有分类</option>';
+        categories.forEach(category => {
+          categoryFilter.innerHTML += `<option value="${category.id}">${category.name}</option>`;
+        });
+        
+        // 更新教程表单中的分类下拉框
+        const tutorialCategory = document.getElementById('tutorial-category');
+        tutorialCategory.innerHTML = '<option value="">选择分类</option>';
+        categories.forEach(category => {
+          tutorialCategory.innerHTML += `<option value="${category.id}">${category.name}</option>`;
+        });
+        
+        // 更新分类管理列表
+        const categoriesList = document.getElementById('categories-list');
+        if (categories.length === 0) {
+          categoriesList.innerHTML = '<tr><td colspan="4" class="text-center">暂无分类</td></tr>';
+        } else {
+          categoriesList.innerHTML = categories.map(category => `
+            <tr>
+              <td>${category.id}</td>
+              <td>${category.name}</td>
+              <td>${category.tutorial_count || 0}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary edit-category-btn" data-id="${category.id}" data-name="${category.name}">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-category-btn" data-id="${category.id}" data-name="${category.name}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+          
+          // 添加编辑分类按钮事件
+          document.querySelectorAll('.edit-category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const name = btn.getAttribute('data-name');
+              document.getElementById('edit-category-id').value = id;
+              document.getElementById('edit-category-name').value = name;
+              new bootstrap.Modal(document.getElementById('edit-category-modal')).show();
+            });
+          });
+          
+          // 添加删除分类按钮事件
+          document.querySelectorAll('.delete-category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const name = btn.getAttribute('data-name');
+              document.getElementById('delete-item-id').value = id;
+              document.getElementById('delete-item-name').textContent = name;
+              document.getElementById('delete-item-type').value = 'category';
+              new bootstrap.Modal(document.getElementById('delete-confirm-modal')).show();
+            });
+          });
+        }
+      } catch (error) {
+        console.error('加载分类失败:', error);
+        alert('加载分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 加载教程列表
+    async function loadTutorials() {
+      try {
+        const token = AuthService.getToken();
+        const params = {
+          page: currentPage,
+          limit: limit
+        };
+        
+        if (searchQuery) {
+          params.search = searchQuery;
+        }
+        
+        if (categoryFilter) {
+          params.category_id = categoryFilter;
+        }
+        
+        if (featuredFilter) {
+          params.featured = featuredFilter;
+        }
+        
+        const response = await API.Tutorial.getAllTutorials(params);
+        const tutorials = response.tutorials;
+        const pagination = response.pagination;
+        
+        totalPages = Math.ceil(pagination.total / pagination.limit);
+        
+        const tutorialsList = document.getElementById('tutorials-list');
+        if (tutorials.length === 0) {
+          tutorialsList.innerHTML = '<tr><td colspan="8" class="text-center">暂无教程</td></tr>';
+        } else {
+          tutorialsList.innerHTML = tutorials.map(tutorial => `
+            <tr>
+              <td>${tutorial.id}</td>
+              <td>
+                <img src="${tutorial.image_url || '../images/no-image.png'}" alt="${tutorial.title}" width="50" height="50" class="img-thumbnail">
+              </td>
+              <td>${tutorial.title}</td>
+              <td>${tutorial.category_name || '未分类'}</td>
+              <td>${tutorial.views || 0}</td>
+              <td>${tutorial.featured ? '<span class="badge bg-success">是</span>' : '<span class="badge bg-secondary">否</span>'}</td>
+              <td>${new Date(tutorial.created_at).toLocaleString()}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-info view-tutorial-btn" data-id="${tutorial.id}">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-success edit-tutorial-btn" data-id="${tutorial.id}">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-tutorial-btn" data-id="${tutorial.id}" data-title="${tutorial.title}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+          
+          // 添加查看教程按钮事件
+          document.querySelectorAll('.view-tutorial-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              viewTutorial(id);
+            });
+          });
+          
+          // 添加编辑教程按钮事件
+          document.querySelectorAll('.edit-tutorial-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              prepareEditTutorial(id);
+            });
+          });
+          
+          // 添加删除教程按钮事件
+          document.querySelectorAll('.delete-tutorial-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              const title = btn.getAttribute('data-title');
+              document.getElementById('delete-item-id').value = id;
+              document.getElementById('delete-item-name').textContent = title;
+              document.getElementById('delete-item-type').value = 'tutorial';
+              new bootstrap.Modal(document.getElementById('delete-confirm-modal')).show();
+            });
+          });
+        }
+        
+        // 更新分页
+        updatePagination();
+      } catch (error) {
+        console.error('加载教程失败:', error);
+        alert('加载教程失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 更新分页
+    function updatePagination() {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      
+      // 上一页
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      const prevLink = document.createElement('a');
+      prevLink.className = 'page-link';
+      prevLink.href = '#';
+      prevLink.textContent = '上一页';
+      prevLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+          currentPage--;
+          loadTutorials();
+        }
+      });
+      prevLi.appendChild(prevLink);
+      pagination.appendChild(prevLi);
+      
+      // 页码
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + 4);
+      
+      for (let i = startPage; i <= endPage; i++) {
+        const pageLi = document.createElement('li');
+        pageLi.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        const pageLink = document.createElement('a');
+        pageLink.className = 'page-link';
+        pageLink.href = '#';
+        pageLink.textContent = i;
+        pageLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = i;
+          loadTutorials();
+        });
+        pageLi.appendChild(pageLink);
+        pagination.appendChild(pageLi);
+      }
+      
+      // 下一页
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}`;
+      const nextLink = document.createElement('a');
+      nextLink.className = 'page-link';
+      nextLink.href = '#';
+      nextLink.textContent = '下一页';
+      nextLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+          currentPage++;
+          loadTutorials();
+        }
+      });
+      nextLi.appendChild(nextLink);
+      pagination.appendChild(nextLi);
+    }
+    
+    // 添加分类
+    async function addCategory() {
+      try {
+        const token = AuthService.getToken();
+        const name = document.getElementById('new-category-name').value.trim();
+        
+        if (!name) {
+          alert('请输入分类名称');
+          return;
+        }
+        
+        await API.Tutorial.createCategory({ name }, token);
+        document.getElementById('new-category-name').value = '';
+        loadCategories();
+      } catch (error) {
+        console.error('添加分类失败:', error);
+        alert('添加分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 保存分类
+    async function saveCategory() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('edit-category-id').value;
+        const name = document.getElementById('edit-category-name').value.trim();
+        
+        if (!name) {
+          alert('请输入分类名称');
+          return;
+        }
+        
+        await API.Tutorial.updateCategory(id, { name }, token);
+        bootstrap.Modal.getInstance(document.getElementById('edit-category-modal')).hide();
+        loadCategories();
+      } catch (error) {
+        console.error('更新分类失败:', error);
+        alert('更新分类失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 查看教程
+    async function viewTutorial(id) {
+      try {
+        const token = AuthService.getToken();
+        const tutorial = await API.Tutorial.getTutorial(id);
+        
+        document.getElementById('view-tutorial-modal').setAttribute('data-tutorial-id', tutorial.id);
+        document.getElementById('view-title').textContent = tutorial.title;
+        document.getElementById('view-category').textContent = tutorial.category_name || '未分类';
+        document.getElementById('view-views').textContent = tutorial.views || 0;
+        document.getElementById('view-created').textContent = new Date(tutorial.created_at).toLocaleString();
+        document.getElementById('view-featured').textContent = tutorial.featured ? '是' : '否';
+        document.getElementById('view-content').innerHTML = marked.parse(tutorial.content);
+        document.getElementById('view-image').src = tutorial.image_url || '../images/no-image.png';
+        
+        new bootstrap.Modal(document.getElementById('view-tutorial-modal')).show();
+      } catch (error) {
+        console.error('获取教程详情失败:', error);
+        alert('获取教程详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 准备编辑教程
+    async function prepareEditTutorial(id) {
+      try {
+        const token = AuthService.getToken();
+        const tutorial = await API.Tutorial.getTutorial(id);
+        
+        document.getElementById('edit-tutorial-id').value = tutorial.id;
+        document.getElementById('tutorial-title').value = tutorial.title;
+        document.getElementById('tutorial-category').value = tutorial.category_id || '';
+        document.getElementById('tutorial-content').value = tutorial.content;
+        document.getElementById('tutorial-featured').checked = tutorial.featured;
+        
+        // 显示当前图片信息
+        const imageInfo = document.getElementById('tutorial-image-info');
+        imageInfo.classList.remove('d-none');
+        imageInfo.querySelector('span').textContent = tutorial.image_url ? '已上传' : '未上传';
+        
+        document.getElementById('tutorial-modal-title').textContent = '编辑教程';
+        new bootstrap.Modal(document.getElementById('tutorial-modal')).show();
+      } catch (error) {
+        console.error('获取教程详情失败:', error);
+        alert('获取教程详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 保存教程
+    async function saveTutorial() {
+      try {
+        const token = AuthService.getToken();
+        const tutorialId = document.getElementById('edit-tutorial-id').value;
+        const title = document.getElementById('tutorial-title').value.trim();
+        const categoryId = document.getElementById('tutorial-category').value;
+        const content = document.getElementById('tutorial-content').value.trim();
+        const featured = document.getElementById('tutorial-featured').checked;
+        const imageFile = document.getElementById('tutorial-image').files[0];
+        const errorElement = document.getElementById('tutorial-error');
+        
+        errorElement.classList.add('d-none');
+        
+        if (!title || !categoryId || !content) {
+          errorElement.textContent = '请填写所有必填字段';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('category_id', categoryId);
+        formData.append('content', content);
+        formData.append('featured', featured);
+        
+        if (imageFile) {
+          formData.append('image', imageFile);
+        }
+        
+        if (tutorialId) {
+          // 更新教程
+          await API.Tutorial.updateTutorial(tutorialId, formData, token);
+        } else {
+          // 创建教程
+          await API.Tutorial.createTutorial(formData, token);
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('tutorial-modal')).hide();
+        document.getElementById('tutorial-form').reset();
+        document.getElementById('edit-tutorial-id').value = '';
+        loadTutorials();
+      } catch (error) {
+        console.error('保存教程失败:', error);
+        const errorElement = document.getElementById('tutorial-error');
+        errorElement.textContent = '保存教程失败: ' + (error.message || '未知错误');
+        errorElement.classList.remove('d-none');
+      }
+    }
+    
+    // 确认删除
+    async function confirmDelete() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('delete-item-id').value;
+        const type = document.getElementById('delete-item-type').value;
+        
+        if (type === 'category') {
+          await API.Tutorial.deleteCategory(id, token);
+          loadCategories();
+        } else if (type === 'tutorial') {
+          await API.Tutorial.deleteTutorial(id, token);
+          loadTutorials();
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('delete-confirm-modal')).hide();
+      } catch (error) {
+        console.error('删除失败:', error);
+        alert('删除失败: ' + (error.message || '未知错误'));
+      }
+    }
+  </script>
+</body>
+</html>

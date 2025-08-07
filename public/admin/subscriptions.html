@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订阅管理 - PPT在线管理后台</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin">PPT在线管理后台</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/admin">控制面板</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/templates.html">模板管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/tutorials.html">教程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/users.html">用户管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/testimonials.html">评价管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/subscriptions.html">订阅管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/statistics.html">数据统计</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/" target="_blank">查看网站</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i> <span id="admin-username">管理员</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" id="logout-btn">退出登录</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid mt-4">
+    <!-- 内容区 -->
+    <main class="px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2">订阅管理</h1>
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-btn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#subscription-modal">
+              <i class="bi bi-plus-circle"></i> 添加订阅
+            </button>
+          </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-2">
+            <select class="form-select" id="status-filter">
+              <option value="">所有状态</option>
+              <option value="active">活跃</option>
+              <option value="cancelled">已取消</option>
+            </select>
+          </div>
+          <div class="col-md-9 mb-2">
+            <div class="input-group">
+              <input type="text" class="form-control" id="search-input" placeholder="搜索邮箱或姓名...">
+              <button class="btn btn-outline-secondary" type="button" id="search-btn">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 订阅列表 -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>邮箱</th>
+                <th>姓名</th>
+                <th>电话</th>
+                <th>状态</th>
+                <th>订阅时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="subscriptions-list">
+              <tr>
+                <td colspan="7" class="text-center">加载中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <nav aria-label="订阅分页" class="mt-4">
+          <ul class="pagination justify-content-center" id="pagination">
+            <!-- 分页将通过JavaScript动态添加 -->
+          </ul>
+        </nav>
+      </main>
+  </div>
+
+  <!-- 添加/编辑订阅模态框 -->
+  <div class="modal fade" id="subscription-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="subscription-modal-title">添加订阅</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="subscription-form">
+            <input type="hidden" id="edit-subscription-id">
+            <div class="mb-3">
+              <label for="subscription-email" class="form-label">邮箱</label>
+              <input type="email" class="form-control" id="subscription-email" required>
+            </div>
+            <div class="mb-3">
+              <label for="subscription-name" class="form-label">姓名</label>
+              <input type="text" class="form-control" id="subscription-name">
+            </div>
+            <div class="mb-3">
+              <label for="subscription-phone" class="form-label">电话</label>
+              <input type="tel" class="form-control" id="subscription-phone">
+            </div>
+            <div class="mb-3">
+              <label for="subscription-status" class="form-label">状态</label>
+              <select class="form-select" id="subscription-status" required>
+                <option value="active">活跃</option>
+                <option value="cancelled">已取消</option>
+              </select>
+            </div>
+            <div class="alert alert-danger d-none" id="subscription-error"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="save-subscription-btn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查看订阅模态框 -->
+  <div class="modal fade" id="view-subscription-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">订阅详情</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+              <p><strong>ID:</strong> <span id="view-id"></span></p>
+              <p><strong>邮箱:</strong> <span id="view-email"></span></p>
+              <p><strong>姓名:</strong> <span id="view-name"></span></p>
+              <p><strong>电话:</strong> <span id="view-phone"></span></p>
+              <p><strong>状态:</strong> <span id="view-status" class="badge"></span></p>
+              <p><strong>订阅时间:</strong> <span id="view-created"></span></p>
+              <p><strong>最后更新:</strong> <span id="view-updated"></span></p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+          <button type="button" class="btn btn-primary" id="edit-subscription-btn">编辑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认模态框 -->
+  <div class="modal fade" id="delete-confirm-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">确认删除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>您确定要删除此订阅吗？此操作不可撤销。</p>
+          <input type="hidden" id="delete-subscription-id">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-btn">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // 全局变量
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchQuery = '';
+    let statusFilter = '';
+    const limit = 10;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // 检查是否已登录且是管理员
+      if (!AuthService.isLoggedIn() || !AuthService.isAdmin()) {
+        window.location.href = '/admin';
+        return;
+      }
+      
+      // 获取当前用户信息
+      const currentUser = AuthService.getUser();
+      document.getElementById('admin-username').textContent = currentUser.username;
+      
+      // 加载订阅列表
+      loadSubscriptions();
+      
+      // 退出登录
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        AuthService.logout();
+      });
+      
+      // 刷新按钮
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadSubscriptions();
+      });
+      
+      // 搜索按钮
+      document.getElementById('search-btn').addEventListener('click', () => {
+        searchQuery = document.getElementById('search-input').value.trim();
+        currentPage = 1;
+        loadSubscriptions();
+      });
+      
+      // 搜索输入框回车事件
+      document.getElementById('search-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchQuery = e.target.value.trim();
+          currentPage = 1;
+          loadSubscriptions();
+        }
+      });
+      
+      // 状态筛选
+      document.getElementById('status-filter').addEventListener('change', (e) => {
+        statusFilter = e.target.value;
+        currentPage = 1;
+        loadSubscriptions();
+      });
+      
+      // 保存订阅按钮
+      document.getElementById('save-subscription-btn').addEventListener('click', saveSubscription);
+      
+      // 确认删除按钮
+      document.getElementById('confirm-delete-btn').addEventListener('click', confirmDeleteSubscription);
+      
+      // 编辑订阅按钮
+      document.getElementById('edit-subscription-btn').addEventListener('click', () => {
+        const id = document.getElementById('view-id').textContent;
+        prepareEditSubscription(id);
+        bootstrap.Modal.getInstance(document.getElementById('view-subscription-modal')).hide();
+      });
+      
+      // 订阅模态框显示事件
+      document.getElementById('subscription-modal').addEventListener('show.bs.modal', (e) => {
+        // 如果是添加订阅，重置表单
+        if (!document.getElementById('edit-subscription-id').value) {
+          document.getElementById('subscription-form').reset();
+          document.getElementById('subscription-status').value = 'active';
+          document.getElementById('subscription-modal-title').textContent = '添加订阅';
+        }
+      });
+    });
+    
+    // 加载订阅列表
+    async function loadSubscriptions() {
+      try {
+        const token = AuthService.getToken();
+        const params = {
+          page: currentPage,
+          limit: limit
+        };
+        
+        if (searchQuery) {
+          params.search = searchQuery;
+        }
+        
+        if (statusFilter) {
+          params.status = statusFilter;
+        }
+        
+        const response = await API.Subscription.getAllSubscriptions(params, token);
+        const subscriptions = response.subscriptions;
+        const pagination = response.pagination;
+        
+        totalPages = Math.ceil(pagination.total / pagination.limit);
+        
+        const subscriptionsList = document.getElementById('subscriptions-list');
+        if (subscriptions.length === 0) {
+          subscriptionsList.innerHTML = '<tr><td colspan="7" class="text-center">暂无订阅</td></tr>';
+        } else {
+          subscriptionsList.innerHTML = subscriptions.map(subscription => {
+            // 状态标签样式
+            let statusBadge = '';
+            if (subscription.status === 'active') {
+              statusBadge = '<span class="badge bg-success">活跃</span>';
+            } else if (subscription.status === 'cancelled') {
+              statusBadge = '<span class="badge bg-secondary">已取消</span>';
+            }
+            
+            return `
+              <tr>
+                <td>${subscription.id}</td>
+                <td>${subscription.email}</td>
+                <td>${subscription.name || '-'}</td>
+                <td>${subscription.phone || '-'}</td>
+                <td>${statusBadge}</td>
+                <td>${new Date(subscription.created_at).toLocaleString()}</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-info view-subscription-btn" data-id="${subscription.id}">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-primary edit-subscription-btn" data-id="${subscription.id}">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger delete-subscription-btn" data-id="${subscription.id}">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+          
+          // 添加查看订阅按钮事件
+          document.querySelectorAll('.view-subscription-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              viewSubscription(id);
+            });
+          });
+          
+          // 添加编辑订阅按钮事件
+          document.querySelectorAll('.edit-subscription-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              prepareEditSubscription(id);
+            });
+          });
+          
+          // 添加删除订阅按钮事件
+          document.querySelectorAll('.delete-subscription-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-id');
+              document.getElementById('delete-subscription-id').value = id;
+              new bootstrap.Modal(document.getElementById('delete-confirm-modal')).show();
+            });
+          });
+        }
+        
+        // 更新分页
+        updatePagination();
+      } catch (error) {
+        console.error('加载订阅失败:', error);
+        alert('加载订阅失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 更新分页
+    function updatePagination() {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      
+      // 上一页
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      const prevLink = document.createElement('a');
+      prevLink.className = 'page-link';
+      prevLink.href = '#';
+      prevLink.textContent = '上一页';
+      prevLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+          currentPage--;
+          loadSubscriptions();
+        }
+      });
+      prevLi.appendChild(prevLink);
+      pagination.appendChild(prevLi);
+      
+      // 页码
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + 4);
+      
+      for (let i = startPage; i <= endPage; i++) {
+        const pageLi = document.createElement('li');
+        pageLi.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        const pageLink = document.createElement('a');
+        pageLink.className = 'page-link';
+        pageLink.href = '#';
+        pageLink.textContent = i;
+        pageLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = i;
+          loadSubscriptions();
+        });
+        pageLi.appendChild(pageLink);
+        pagination.appendChild(pageLi);
+      }
+      
+      // 下一页
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}`;
+      const nextLink = document.createElement('a');
+      nextLink.className = 'page-link';
+      nextLink.href = '#';
+      nextLink.textContent = '下一页';
+      nextLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+          currentPage++;
+          loadSubscriptions();
+        }
+      });
+      nextLi.appendChild(nextLink);
+      pagination.appendChild(nextLi);
+    }
+    
+    // 查看订阅
+    async function viewSubscription(id) {
+      try {
+        const token = AuthService.getToken();
+        const subscription = await API.Subscription.getSubscription(id, token);
+        
+        document.getElementById('view-id').textContent = subscription.id;
+        document.getElementById('view-email').textContent = subscription.email;
+        document.getElementById('view-name').textContent = subscription.name || '-';
+        document.getElementById('view-phone').textContent = subscription.phone || '-';
+        
+        // 设置状态标签
+        const statusElement = document.getElementById('view-status');
+        if (subscription.status === 'active') {
+          statusElement.textContent = '活跃';
+          statusElement.className = 'badge bg-success';
+        } else if (subscription.status === 'cancelled') {
+          statusElement.textContent = '已取消';
+          statusElement.className = 'badge bg-secondary';
+        }
+        
+        document.getElementById('view-created').textContent = new Date(subscription.created_at).toLocaleString();
+        document.getElementById('view-updated').textContent = subscription.updated_at ? 
+          new Date(subscription.updated_at).toLocaleString() : '无';
+        
+        new bootstrap.Modal(document.getElementById('view-subscription-modal')).show();
+      } catch (error) {
+        console.error('获取订阅详情失败:', error);
+        alert('获取订阅详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 准备编辑订阅
+    async function prepareEditSubscription(id) {
+      try {
+        const token = AuthService.getToken();
+        const subscription = await API.Subscription.getSubscription(id, token);
+        
+        document.getElementById('edit-subscription-id').value = subscription.id;
+        document.getElementById('subscription-email').value = subscription.email;
+        document.getElementById('subscription-name').value = subscription.name || '';
+        document.getElementById('subscription-phone').value = subscription.phone || '';
+        document.getElementById('subscription-status').value = subscription.status;
+        
+        document.getElementById('subscription-modal-title').textContent = '编辑订阅';
+        new bootstrap.Modal(document.getElementById('subscription-modal')).show();
+      } catch (error) {
+        console.error('获取订阅详情失败:', error);
+        alert('获取订阅详情失败: ' + (error.message || '未知错误'));
+      }
+    }
+    
+    // 保存订阅
+    async function saveSubscription() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('edit-subscription-id').value;
+        const email = document.getElementById('subscription-email').value.trim();
+        const name = document.getElementById('subscription-name').value.trim();
+        const phone = document.getElementById('subscription-phone').value.trim();
+        const status = document.getElementById('subscription-status').value;
+        const errorElement = document.getElementById('subscription-error');
+        
+        errorElement.classList.add('d-none');
+        
+        if (!email) {
+          errorElement.textContent = '请填写邮箱';
+          errorElement.classList.remove('d-none');
+          return;
+        }
+        
+        const subscriptionData = {
+          email,
+          name: name || null,
+          phone: phone || null,
+          status
+        };
+        
+        if (id) {
+          // 更新订阅
+          await API.Subscription.updateSubscription(id, subscriptionData, token);
+        } else {
+          // 创建订阅
+          await API.Subscription.createSubscription(subscriptionData, token);
+        }
+        
+        bootstrap.Modal.getInstance(document.getElementById('subscription-modal')).hide();
+        document.getElementById('subscription-form').reset();
+        document.getElementById('edit-subscription-id').value = '';
+        loadSubscriptions();
+      } catch (error) {
+        console.error('保存订阅失败:', error);
+        const errorElement = document.getElementById('subscription-error');
+        errorElement.textContent = '保存订阅失败: ' + (error.message || '未知错误');
+        errorElement.classList.remove('d-none');
+      }
+    }
+    
+    // 确认删除订阅
+    async function confirmDeleteSubscription() {
+      try {
+        const token = AuthService.getToken();
+        const id = document.getElementById('delete-subscription-id').value;
+        
+        await API.Subscription.deleteSubscription(id, token);
+        bootstrap.Modal.getInstance(document.getElementById('delete-confirm-modal')).hide();
+        loadSubscriptions();
+      } catch (error) {
+        console.error('删除订阅失败:', error);
+        alert('删除订阅失败: ' + (error.message || '未知错误'));
+      }
+    }
+  </script>
+</body>
+</html>
